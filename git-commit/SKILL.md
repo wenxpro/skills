@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生成 message，直接提交推送；多仓库按仓库分组、分别提交推送、记录部分失败与跨仓库一致性。适用于完成功能/修复/重构/文档后的提交；不适用于设计决策、文档内容审核（docs-audit）、改写历史（先问）。
+description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生成 message，直接提交推送；提交身份缺失时从同机兄弟仓库沿用（不改全局、不询问）；多仓库按仓库分组、分别提交推送、记录部分失败与跨仓库一致性。适用于完成功能/修复/重构/文档后的提交；不适用于设计决策、文档内容审核（docs-audit）、改写历史（先问）。
 ---
 
 # Git 提交
@@ -30,7 +30,8 @@ description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生�
 2. **分类**：按变更性质归类，一个提交只做一件事；默认按性质拆成多个提交，汇报时说明。
 3. **检查无关文件**：`.DS_Store`、构建产物、依赖目录、日志等不应进仓库，自动排除并告知（必要时更新 `.gitignore`），不因此中断；用户的未提交工作不碰。
 4. **生成 message**：按 `standards.md` 的格式生成。
-5. **执行提交与推送**：`git add` + `GIT_EDITOR=true git commit -m "<message>"`，随后 `git push`（按项目远程配置）。
+5. **确认提交身份**：`git var GIT_COMMITTER_IDENT` 失败或 name/email 缺失时，按 [references/identity-fallback.md](references/identity-fallback.md) 从同机兄弟仓库沿用最高频身份，只写当前仓库本地；不问用户、不改全局。
+6. **执行提交与推送**：`git add` + `GIT_EDITOR=true git commit -m "<message>"`，随后 `git push`（按项目远程配置）。
 
 ## 操作流程（多仓库）
 
@@ -57,6 +58,7 @@ description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生�
 - Windows/PowerShell/编码/行尾/并行 index 冲突见 `references/windows-hygiene.md`。
 - 仅在 message 有歧义、变更混入用户未提交的工作、或需要不可逆操作（force push、删分支）时询问。
 - 提交失败（pre-commit 钩子、lint 失败等）时报告错误，不擅自绕过。
+- 身份缺失不是询问理由：同机兄弟仓库通常已有常用身份，沿用即可；仅在全机无身份时才问一次。
 - 写任务默认在独立 worktree 内完成；分支/worktree 的创建、合并、清理见 `worktree-workflow`。
 - 本 skill 负责提交与推送；不负责设计决策、代码审查或验收状态更新。
 
@@ -69,6 +71,7 @@ description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生�
 - 不同域名共用同一套凭据，失败后反复重试。
 - 用 force push 处理部分失败。
 - 不验证远端就宣布推送成功。
+- 身份缺失时停下来问用户要名字邮箱，或把身份写进 `--global`。
 - 文档和代码同时改，却不互相引用。
 
 ## 交接

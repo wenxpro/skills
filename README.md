@@ -30,6 +30,7 @@
 | 性能预算/测量/回归 | `validation-design`（`references/performance-budget.md`） |
 | LLM 试玩协议/回放/评估 | `llm-integration`（`references/playtest-protocol.md`） |
 | Windows 编码/行尾/并行 Git | `git-commit`（`references/windows-hygiene.md`） |
+| 提交身份缺失 | `git-commit`（`references/identity-fallback.md`） |
 | 战斗/经济/成长/难度平衡 | `game-systems-balance` |
 | 地图/据点/路线/遭遇设计 | `level-encounter-design` |
 | 敌人 AI/反制/公平性 | `game-ai-design` + `validation-design` |
@@ -129,7 +130,7 @@
 |---|---|
 | `execution-loop` | 连续执行闭环：一次确认目标/DoD/约束，之后连续执行、自测、提交、更新跟踪，只在真实阻塞时停 |
 | `code-review` | 代码审查与合并前检查：审查 diff/实现，输出必须修/建议修/可选的问题与测试结果；按改动类型列出必须跑的检查（配置校验、重开一致性、UI 数量与刷新频率、内容表、性能），修复后复跑 |
-| `git-commit` | Git 提交（单仓库/多仓库）：按 Conventional Commits 生成 message，直接提交推送；多仓库按仓库分组、分别提交推送、记录部分失败与跨仓库一致性 |
+| `git-commit` | Git 提交（单仓库/多仓库）：按 Conventional Commits 生成 message，直接提交推送；提交身份缺失时从同机兄弟仓库沿用（不改全局、不询问）；多仓库按仓库分组、分别提交推送、记录部分失败与跨仓库一致性 |
 | `worktree-workflow` | 任务读写分流与 Git 工作树：只读讨论/调研留主工作区，任何写任务默认独立 worktree + 短分支，主工作区只做集成与验证 |
 | `llm-integration` | LLM 调用集成：模型档探测、受约束输出、失败降级、回放与高频选型 |
 | `cross-project-integration` | 跨项目协作设计：一项能力由两个以上仓库、团队或发布节奏共同交付时，定义上下游、接口登记、依赖矩阵、冻结与集成计划、生产者/消费者检查与跨项目交接 |
