@@ -1,6 +1,6 @@
 ---
 name: software-docs
-description: 软件项目文档体系与模板：PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据；槽位规则见 docs-core。适用于新软件项目立项、重构设计文档、定义验收、准备设计评审与交接；不适用于游戏文档（game-docs）、长篇小说/剧本等叙事项目（narrative-docs）、具体接口/数据/安全设计方法（backend-design）、UI 规范（ui-baseline）、纯代码修复、文档集审核（docs-audit）、排期（roadmap-planning）、验收跟踪（implementation-track）。
+description: 软件项目文档体系与模板：PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据；槽位规则见 docs-core。适用于新软件项目立项、重构设计文档、定义验收、准备设计评审与交接；不适用于游戏文档（game-docs）、长篇小说/剧本等叙事项目（narrative-docs）、具体接口/数据/安全设计方法（backend-design）、UI 规范（ui-baseline）、纯代码修复、文档集审核（docs-audit）、排期（roadmap-planning）、验收跟踪（implementation-track）、纯表达润色（human-writing）。
 ---
 
 # Software Docs
@@ -22,6 +22,9 @@ description: 软件项目文档体系与模板：PRD、架构、接口、数据�
 - 纯代码修复、重构、性能优化 → `delivery-stage` / `code-review`
 - 单个方法或页面排版问答
 - 文档集一致性审核 → `docs-audit`
+- 不改变结构/归属/结论的纯表达润色 → `human-writing`
+- 独立单篇 README 或技术文章从零写作，且不建立文档体系 → `human-writing`
+- 混合任务由本 skill 定结构和验收，`human-writing` 只负责表达
 - 跨版本排期 → `roadmap-planning`
 - 验收状态推进 → `implementation-track`
 

@@ -1,6 +1,6 @@
 # Skills
 
-个人 agent skills 仓库：每个 skill 一个目录，含 `SKILL.md`（入口）及可选的引用文件（规范、模板）。README 只做导航；每个 skill 的触发与边界见其 `description` 和「不适用」节。
+个人 agent skills 仓库。每个 skill 一个目录，含 `SKILL.md`（入口）及可选的引用文件（规范、模板）。README 只做导航；每个 skill 的触发与边界见其 `description` 和「不适用」节。
 
 > 所有 skill 由 `description` 的适用/不适用边界自动判断触发；需要时可用 `@skill-id` 显式指定，但不是必需前置。
 
@@ -91,6 +91,7 @@
 | `game-docs` | 游戏项目文档体系：Run Brief、Design Spec、验收矩阵、ADR、试玩；含 M0/M1/M2 与 P0/P1 约定 |
 | `narrative-docs` | 长剧本/叙事项目文档体系：Story Brief、World Bible、Character Bible、Structure、Scene Cards、Voice Guide、Continuity、Revision、Read-through；基于 docs-core 的 7 类槽位 |
 | `software-docs` | 软件项目文档体系与模板：PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据；槽位规则见 docs-core |
+| `human-writing` | 中文写作与改稿：让软件、游戏与一般长文像知情者在说话 |
 | `backend-design` | 后端/服务运行时设计：部署与故障域、对外接口约定、数据模型、威胁建模、可靠性 |
 | `ui-baseline` | 前端/UI 设计基线：语义 token、组件状态、屏幕规格、平台规范、无障碍与评审检查表 |
 | `experience-architecture` | 产品体验架构：用一页 Experience Map 定义屏幕、导航、状态所有权、生命周期、入口/退出与延后项；在新增模式/屏幕/入口前做触发检查 |

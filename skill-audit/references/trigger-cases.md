@@ -64,7 +64,7 @@
 
 | 输入 | 期望触发 | 不应触发 |
 |---|---|---|
-| 「给新游戏建一套设计文档」 | game-docs | docs-core、docs-audit、experience-architecture |
+| 「给新游戏建一套设计文档」 | game-docs | docs-core、docs-audit、experience-architecture、human-writing |
 | 「什么内容该写进哪篇文档」 | docs-core | game-docs、experience-architecture |
 | 「产品有哪些屏幕、怎么导航、状态归谁管」 | experience-architecture | game-docs、docs-core |
 | 「新增试炼场/设置/结算页，壳层要不要改」 | experience-architecture | game-docs、responsibility-design |
@@ -124,11 +124,30 @@
 | 「1v1 能不能证明 2v2 战斗模型」 | validation-design + game-combat-model | game-docs、review |
 | 「验收矩阵怎么写」 | game-docs | validation-design、docs-core |
 
+## 写作与改稿
+
+| 输入 | 期望触发 | 不应触发 |
+|---|---|---|
+| 「帮我把这篇技术文章改得像人写的」 | human-writing（software profile） | software-docs、docs-audit |
+| 「这篇 GDD 只改表达，别动结构和验收」 | human-writing（game profile） | game-docs、docs-audit |
+| 「润色 README，但不要改变命令和事实」 | human-writing（software profile） | software-docs、code-review |
+| 「写游戏商店页，突出卖点但别编试玩反馈」 | human-writing（game profile） | game-docs、review |
+| 「把项目复盘里的套话和空话删掉」 | human-writing | docs-audit、review |
+| 「只核对这篇技术文章的数字和来源，不改表达」 | human-writing（证据边界） | docs-audit |
+| 「核对整套文档的数字、来源和相互引用」 | docs-audit | human-writing、review |
+| 「把现有 GDD 重构成可验收形式」 | game-docs | human-writing、docs-audit |
+| 「把软件设计文档重构成可验收形式」 | software-docs | human-writing、docs-audit |
+| 「从零写一篇技术文章」 | human-writing（software profile） | software-docs、docs-audit |
+| 「从零写一份独立 README」 | human-writing（software profile） | software-docs |
+| 「从零写游戏商店页，不要编试玩反馈」 | human-writing（game profile） | game-docs、review |
+| 「补 GDD 结构并润色全文」 | game-docs 主导，human-writing 负责表达 | 只让 human-writing 改结构/验收 |
+| 「建 PRD 槽位并把说明写清楚」 | software-docs 主导，human-writing 负责表达 | 只让 human-writing 决定槽位 |
+
 ## 软件文档、后端与 UI
 
 | 输入 | 期望触发 | 不应触发 |
 |---|---|---|
-| 「给新软件项目建一套文档」 | software-docs | game-docs、docs-core、docs-audit |
+| 「给新软件项目建一套文档」 | software-docs | game-docs、docs-core、docs-audit、human-writing |
 | 「什么内容写进 PRD/架构/接口/数据/安全/运行手册」 | software-docs | backend-design、docs-core |
 | 「新服务的边界/接口/数据/安全/可靠性怎么设计」 | backend-design | responsibility-design、software-docs |
 | 「多个服务怎么定接口版本和幂等」 | backend-design | cross-project-integration（跨仓库登记时再加） |
