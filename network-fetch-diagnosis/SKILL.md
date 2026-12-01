@@ -110,8 +110,8 @@ git -c http.version=HTTP/1.1 \
 只要代码不要历史时最优。绕开 git 协议，直接取归档。
 
 ```bash
-TOKEN=$(security find-internet-password -s github.com -a <account> -w)
-curl -sL --max-time 1800 -H "Authorization: Bearer $TOKEN" \
+TOKEN=$(security find-internet-password -s <host> -a <account> -w)
+curl -sL --max-time <足以覆盖最大仓库的秒数> -H "Authorization: Bearer $TOKEN" \
   -o repo.tar.gz "https://api.github.com/repos/<owner>/<repo>/tarball/<branch>"
 
 gzip -t repo.tar.gz && mkdir -p repo && tar -xzf repo.tar.gz -C repo --strip-components=1
@@ -119,7 +119,7 @@ gzip -t repo.tar.gz && mkdir -p repo && tar -xzf repo.tar.gz -C repo --strip-com
 
 三个必须遵守的点：
 
-- **超时给足**。这类端点不支持续传，短超时等于把已下载的部分全部作废。实测低速下连接可稳定维持数百秒，把上限设到 1800 秒。
+- **超时给足**。这类端点不支持续传，短超时等于把已下载的部分全部作废。上限设到能覆盖最大单仓库的时长（按实测吞吐反推）。
 - **必须校验**。中断的下载会留下一个体积不小的文件，不校验就会解压出残缺代码。
 - **不要指望重试累积进度**。归档端点对每次请求重新生成内容，`curl -C -` 无效。
 
@@ -133,16 +133,14 @@ gzip -t repo.tar.gz && mkdir -p repo && tar -xzf repo.tar.gz -C repo --strip-com
 SSL: no alternative certificate subject name matches target ipv4 address
 ```
 
-正确做法是在 `connect()` 层替换地址，SNI 仍保持域名。用工作区 `.gh/` 下的脚本：
+正确做法是在 `connect()` 层替换目标地址，SNI 仍保持域名。写一个本地 CONNECT 代理，按域名把连接定向到已验证可达的地址：
 
 ```bash
-python3 .gh/gh-pin-proxy.py --port 8899 --ip <已验证可达的IP> &
-git -c http.proxy=http://127.0.0.1:8899 clone --depth 1 https://github.com/<owner>/<repo>.git
+python3 <proxy.py> --port <local-port> --ip <已验证可达的IP> &
+git -c http.proxy=http://127.0.0.1:<local-port> clone --depth 1 https://<host>/<owner>/<repo>.git
 ```
 
-不带 `--ip` 时会在候选池里自动挑第一个能连上的。脚本副本见 [references/gh-pin-proxy.py](references/gh-pin-proxy.py)。
-
-具体网络下的实测数据（域名可达性、候选 IP、DNS 差异、吞吐与断点）见 [references/measured-2026-12-01.md](references/measured-2026-12-01.md)。这些数字会失效，引用前先跑一遍「诊断顺序」。
+代理实现要点：接受 `CONNECT host:port`，把 host 映射到候选地址逐个尝试，成功后双向转发字节流，不做任何 TLS 处理。
 
 ### 五、按站点分流
 
