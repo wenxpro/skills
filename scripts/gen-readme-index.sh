@@ -16,7 +16,7 @@ mapping() {
 基础与方法 docs-core game-docs narrative-docs software-docs human-writing backend-design ui-baseline experience-architecture responsibility-design validation-design game-combat-model game-systems-balance level-encounter-design game-ai-design
 游戏实现 godot-game-runtime game-animation-rig game-feel game-audio game-stealth game-choice-consequence game-roguelite
 输入与决策 topic-research code-digest docs-audit implementation-track review roadmap-planning
-交付与集成 execution-loop code-review git-commit worktree-workflow llm-integration cross-project-integration
+交付与集成 execution-loop code-review git-commit worktree-workflow llm-integration cross-project-integration network-fetch-diagnosis
 会话与维护 session-handoff skill-audit
 EOF
 }
