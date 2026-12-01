@@ -135,6 +135,7 @@
 | `worktree-workflow` | 任务读写分流与 Git 工作树：只读讨论/调研留主工作区，任何写任务默认独立 worktree + 短分支，主工作区只做集成与验证 |
 | `llm-integration` | LLM 调用集成：模型档探测、受约束输出、失败降级、回放与高频选型 |
 | `cross-project-integration` | 跨项目协作设计：一项能力由两个以上仓库、团队或发布节奏共同交付时，定义上下游、接口登记、依赖矩阵、冻结与集成计划、生产者/消费者检查与跨项目交接 |
+| `network-fetch-diagnosis` | 大规模拉取 Git 仓库失败时的诊断与绕行：区分 DNS 给错地址、代理方向错误、长连接被限流、packfile 不支持续传四类根因；按目标站点分流 GitHub/Gitee；用 API 归档、CONNECT 代理固定 IP、缩小传输量三类绕行方案取回代码 |
 
 ### 会话与维护
 
