@@ -138,7 +138,7 @@ description: 潜行与风险设计：检测模型、警戒状态、遮挡/噪音
 - 关卡路线/掩体/巡逻点 → `level-encounter-design`
 - 战斗数值/伤害/克制 → `game-combat-model`
 - 追逃反馈/音效/震屏 → `game-feel`
-- 验证计划/证据层级 → `validation-design`
+- 验证计划/证据层级 → `game-validation-design`
 - 项目规则/验收 → `game-docs`
 
 ## 边界

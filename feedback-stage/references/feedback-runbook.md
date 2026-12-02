@@ -28,7 +28,7 @@
 文档漂移 → docs-audit / docs-core
 设计/范围/取舍变化 → review → design-stage
 版本/优先级/下一期 → roadmap-planning
-需要修复 → delivery-stage
+需要修复 → execution-loop（阶段组织见 delivery-stage）
 ```
 
 ## 5. 出口

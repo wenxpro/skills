@@ -11,29 +11,26 @@ description: 交付阶段 playbook：确认设计与规划入口，按工作包�
 
 ## 入口
 
-设计/评审/规划已确认后进入。开始前确认：
+设计/评审/规划已确认后进入。**开工前必须能回答**：验收项与完成标准是什么、依赖是否就绪、要跑哪些检查、写任务是否已在独立 worktree、失败怎么回滚。
 
-1. 验收项、工作包范围与完成标准清楚
-2. 依赖与前置项已完成
-3. 需要跑的检查/测试已列出
-4. 写任务已进入独立 worktree；不在主工作区直接编辑
-5. 回滚或失败处理明确（如适用）
-6. 跨项目/跨仓库时，接口登记表、集成计划与合并顺序已确认
+任一答不上来：回 `design-stage` / `review` / `roadmap-planning`，不用实现掩盖设计问题。
 
-任一不满足：回 `design-stage` / `review` / `roadmap-planning`，不用实现掩盖设计问题。
+具体检查清单见 [references/delivery-runbook.md](references/delivery-runbook.md) §1。
 
 不适用：设计决策 → `design-stage`；方案评审 → `review`；跨版本排期 → `roadmap-planning`；文档集审核 → `docs-audit`。
 
 ## 推进
 
-按依赖顺序拆工作包，每个工作包能独立验证；连续执行交给 `execution-loop`，只在真实阻塞时停。
+按依赖顺序拆工作包，每个能独立验证。**本 skill 只定顺序与归属，不重复执行规则**：
 
-每个可合并单元：
+| 环节 | 负责 skill |
+|---|---|
+| 连续执行、自测、止损 | `execution-loop` |
+| 合并前检查 | `code-review` |
+| 提交 | `git-commit` |
+| 验收状态与偏差 | `implementation-track` |
 
-1. `code-review` 审查改动与测试
-2. 跑该改动类型要求的检查
-3. 通过后 `git-commit` 提交
-4. `implementation-track` 更新验收状态与偏差
+多仓库顺序见 runbook §4。
 
 ## 检查矩阵
 
@@ -48,6 +45,7 @@ description: 交付阶段 playbook：确认设计与规划入口，按工作包�
 | 每次提交 | `git-commit` |
 
 具体命令、阈值、样本量放项目规范，不写进本 skill。
+阈值该定多严、如何避免门槛自证与形同虚设，见 `verification-gates`。
 
 ## 出口
 
@@ -68,10 +66,7 @@ description: 交付阶段 playbook：确认设计与规划入口，按工作包�
 
 ## 交接
 
-- 上一阶段：`design-stage` / `roadmap-planning`
-- 下一阶段：`feedback-stage`
-- 执行与检查：`execution-loop` → `code-review` → `git-commit` → `implementation-track`
-- 会话切换/交接：`session-handoff`
-- 工作区/读写分流（写任务默认 worktree）：`worktree-workflow`
-- 多仓库提交：`git-commit`（多仓库模式）
-- 跨项目接口与集成计划：`cross-project-integration`
+顺序、输入输出、回退点与各 skill 的调用时机见 [references/delivery-runbook.md](references/delivery-runbook.md)。
+
+本阶段只负责组织：上一阶段是 `design-stage` / `roadmap-planning`，下一阶段是 `feedback-stage`。
+具体执行、审查、提交、状态更新分别由 `execution-loop`、`code-review`、`git-commit`、`implementation-track` 负责，本 skill 不重复它们的规则。

@@ -140,6 +140,7 @@ description: 文档集审核：交叉引用、术语一致性、翻译腔、版�
 
 - 设计输入：`design-stage`；结果回流：`feedback-stage`
 - 文档槽位与规则：`docs-core` / `game-docs`
+- 指标该定多严、门槛会不会形同虚设：`verification-gates`
 - 设计问题：`review`
 
 ## 输出

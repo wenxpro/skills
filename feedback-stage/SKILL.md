@@ -19,7 +19,7 @@ description: 反馈阶段 playbook：收集测试、试玩、审查与文档证�
 2. 能区分事实、判断和推断
 3. 知道反馈对象：设计、规划还是修复
 
-不适用：当前设计 → `design-stage`；实现与提交 → `delivery-stage`；代码审查本身 → `code-review`。
+不适用：当前设计 → `design-stage`；实现与提交 → `execution-loop`（阶段组织见 `delivery-stage`）；代码审查本身 → `code-review`。
 
 ## 处理
 
@@ -29,7 +29,7 @@ description: 反馈阶段 playbook：收集测试、试玩、审查与文档证�
 4. 文档漂移交 `docs-audit` / `docs-core` 修正
 5. 设计、范围、取舍变化交 `review`，不直接改设计结论
 6. 版本、优先级、下一期交 `roadmap-planning`
-7. 需要重新设计交 `design-stage`；需要修复交 `delivery-stage`
+7. 需要重新设计交 `design-stage`；需要修复交 `execution-loop`（按 `delivery-stage` 的阶段组织）
 
 ## 证据规则
 
@@ -60,5 +60,5 @@ description: 反馈阶段 playbook：收集测试、试玩、审查与文档证�
 ## 交接
 
 - 上一阶段：`delivery-stage`
-- 下一阶段：`design-stage` / `roadmap-planning` / `delivery-stage`
+- 下一阶段：`design-stage` / `roadmap-planning` / `execution-loop`
 - 会话切换/交接：`session-handoff`

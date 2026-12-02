@@ -7,7 +7,7 @@ description: 战斗模型设计：角色差异化、攻击时间轴、TTK/命中
 
 目标：设计一个能产生**角色差异与可解释结果**的战斗模型，而不是“谁攻击力/HP 更高”的数值竞赛。
 
-本 skill 只管战斗模型本身；验证计划用 `validation-design`，Spec/验收写作用 `game-docs`，动画/VFX 不在范围内。
+本 skill 只管战斗模型本身；验证计划用 `game-validation-design`，Spec/验收写作用 `game-docs`，动画/VFX 不在范围内。
 
 ## 何时使用
 
@@ -115,7 +115,7 @@ description: 战斗模型设计：角色差异化、攻击时间轴、TTK/命中
 
 - 战斗模型表：`templates/combat-model.md`
 - 审计报告：发现 / 严重度 / 证据 / 行动项
-- 验证计划：交给 `validation-design`
+- 验证计划：交给 `game-validation-design`
 
 ## 反模式
 
@@ -130,7 +130,7 @@ description: 战斗模型设计：角色差异化、攻击时间轴、TTK/命中
 
 ## 交接
 
-- 验证设计：`validation-design`
+- 验证设计：`game-validation-design`
 - Spec/验收：`game-docs`
 - 设计评审：`review`
 - 实现跟踪：`implementation-track`

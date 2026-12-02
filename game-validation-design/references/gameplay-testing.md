@@ -1,6 +1,6 @@
 # 游戏机制测试设计
 
-> 本文件是 `validation-design` 的游戏测试设计参考：测试层、fixture、scenario matrix 与 testbed 规范。验证假设、指标与失败判据见 `SKILL.md`。
+> 本文件是 `game-validation-design` 的游戏测试设计参考：测试层、fixture、scenario matrix 与 testbed 规范。验证假设、指标与失败判据见 `SKILL.md`。
 
 目标：用最低可行测试层回答验证问题；先隔离，再组合。
 

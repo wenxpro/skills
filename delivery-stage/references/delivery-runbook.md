@@ -60,3 +60,19 @@ cross-project-integration → 每个仓库 worktree-workflow
 3. 代码审查结论与提交记录。
 4. 验收状态、未关闭项与需回流事项。
 5. 跨项目时：接口版本、各仓库 HEAD、集成检查结果。
+
+## 7. 相关 skill 索引
+
+| 需要什么 | 用哪个 |
+|---|---|
+| 上一阶段 | `design-stage` / `roadmap-planning` |
+| 下一阶段 | `feedback-stage` |
+| 连续执行与自测 | `execution-loop` |
+| 合并前检查 | `code-review` |
+| 提交（含多仓库） | `git-commit` |
+| 验收状态与偏差 | `implementation-track` |
+| 会话切换/交接 | `session-handoff` |
+| 工作区/读写分流（写任务默认 worktree） | `worktree-workflow` |
+| 跨项目接口与集成计划 | `cross-project-integration` |
+| 规则文档与 Spec | `docs-core` / `game-docs` / `software-docs` |
+| 指标该定多严、门槛是否形同虚设 | `verification-gates` |

@@ -1,7 +1,7 @@
 # 行为评估与证伪
 
 > 结构审计回答「写得对不对」；行为评估回答「加载后是否更好」。
-> 本文件是 `skill-audit` 的行为评估子流程，不替代 `references/trigger-cases.md` 的触发回归，也不替代 `validation-design` 的验证设计方法。
+> 本文件是 `skill-audit` 的行为评估子流程，不替代 `references/trigger-cases.md` 的触发回归，也不替代 `game-validation-design` 的验证设计方法。
 
 ## 何时使用
 
@@ -115,5 +115,5 @@
 
 - `references/trigger-cases.md`：触发回归的种子用例；评估失败回写到这里。
 - `references/behavior-policy.md`：多轮行为与打断策略的判据；行为用例复用。
-- `validation-design`：失败判据、反事实、证据层级的通用方法；本文件只做 skill 级应用。
+- `game-validation-design`：失败判据、反事实、证据层级的通用方法；本文件只做 skill 级应用。
 - `templates/eval-report.md`：评估报告模板。
