@@ -4,105 +4,17 @@
 
 > 所有 skill 由 `description` 的适用/不适用边界自动判断触发；需要时可用 `@skill-id` 显式指定，但不是必需前置。
 
-## 快速入口
+## 从这里开始
 
-按「你现在在干什么」找入口。全部 40 个 skill 都能在这里定位；完整索引见[下文](#skill-索引)。
-
-### 阶段与流程
-
-| 场景 | 入口 |
+| 我要… | 直接用 |
 |---|---|
-| 要定设计、边界、技术方案 | `design-stage` |
-| 设计中有不可逆决定（pre-mortem / kill criteria） | `design-stage` + `design-stage/references/decision-locks.md` |
-| 设计已确认，准备实现 | `delivery-stage` |
-| 连续做到某个目标、不要每步问 | `execution-loop` |
-| 测试/试玩/评审后回流 | `feedback-stage` |
-| 跨版本排期（MVP/V1/V2、M0/M1/M2） | `roadmap-planning` |
-
-### 执行与提交
-
-| 场景 | 入口 |
-|---|---|
-| 要改代码/文档/配置/资源 | `worktree-workflow` |
-| 提交（含跨仓库） | `git-commit` |
-| 提交身份缺失 | `git-commit/references/identity-fallback.md` |
-| Windows 编码/行尾/并行 Git | `git-commit/references/windows-hygiene.md` |
-| 会话太长或要交接 | `session-handoff` |
-
-### 审查与验证
-
-| 场景 | 入口 |
-|---|---|
-| 代码审查、合并前检查 | `code-review` |
-| 文档集/术语审核 | `docs-audit` |
-| 方案/里程碑评审（多角色） | `review` |
-| 某个指标该定多严、检查是否形同虚设 | `verification-gates` |
-| skills 仓库自身的审计 | `skill-audit` |
-
-### 文档体系
-
-| 场景 | 入口 |
-|---|---|
-| 验收类别与证据阶梯 | `docs-core` + `docs-core/references/acceptance-taxonomy.md` |
-| 文档槽位、单一事实源、行为变更三件套 | `docs-core` |
-| 软件项目文档集（PRD/架构/接口/数据/安全/运行手册） | `software-docs` |
-| 游戏项目文档集（Run Brief/GDD/验收矩阵/试玩） | `game-docs` |
-| 游戏资源/随机/构筑/防错模式 | `game-docs/references/design-patterns.md` |
-| 长剧本/叙事项目文档集（世界观/人物/结构/场景卡） | `narrative-docs` |
-| 中文表达与改稿 | `human-writing` |
-
-### 设计方法
-
-| 场景 | 入口 |
-|---|---|
-| 后端/服务运行时、故障域、威胁建模 | `backend-design` |
-| 上下文/模块所有权/依赖方向 | `responsibility-design` |
-| 屏幕、导航、状态所有权、入口退出 | `experience-architecture` |
-| 前端/UI 规范与无障碍 | `ui-baseline` |
-
-### 游戏设计
-
-| 场景 | 入口 |
-|---|---|
-| 战斗模型、TTK、克制矩阵 | `game-combat-model` |
-| 战斗/经济/成长/难度平衡 | `game-systems-balance` |
-| 地图/据点/路线/遭遇设计 | `level-encounter-design` |
-| 敌人 AI/反制/公平性 | `game-ai-design` |
-| 潜行/劫掠/追逃/风险资源 | `game-stealth` |
-| 选择/后果/回访/结局收敛 | `game-choice-consequence` + `narrative-docs` |
-| Roguelite 单局/构筑/进化/内容池 | `game-roguelite` |
-| 打击反馈/hitstop/震屏/闪白/trail | `game-feel` |
-| 机制验证设计（假设/失败判据/反事实/证据层级） | `game-validation-design` |
-| 游戏机制测试场景/testbed/场景矩阵 | `game-validation-design/references/gameplay-testing.md` |
-| 截图矩阵/前后对比/视觉证据 | `game-validation-design/references/visual-evidence.md` |
-| 性能预算/测量/回归 | `game-validation-design/references/performance-budget.md` |
-
-### 游戏实现
-
-| 场景 | 入口 |
-|---|---|
-| Godot 运行时/headless/音频总线/设置持久化 | `godot-game-runtime` |
-| 3D 角色/骨骼/重定向/脚底接触 | `game-animation-rig` |
-| 程序化代理替代美术资源 | `game-animation-rig/references/procedural-proxy.md` |
-| 音频总线/混音/循环/音量持久化 | `game-audio` |
-| 音频配置/目录/候选库/安全应用 | `game-audio/references/audio-catalog.md` |
-
-### 调研与跟踪
-
-| 场景 | 入口 |
-|---|---|
-| 新技术/新领域/竞品调研 | `topic-research` |
-| 读懂一个已有代码库的演进 | `code-digest` |
-| 验收状态、偏差记录、证据阶梯 | `implementation-track` |
-
-### 集成与诊断
-
-| 场景 | 入口 |
-|---|---|
-| 把 LLM 接入项目 | `llm-integration` |
-| LLM 试玩协议/回放/评估 | `llm-integration/references/playtest-protocol.md` |
-| 跨项目/跨仓库共同交付 | `cross-project-integration` |
-| 大规模 Git 拉取失败（DNS/代理/限流） | `network-fetch-diagnosis` |
+| 写代码 / 改项目 | `delivery-stage` → `execution-loop`（隔离写任务用 `worktree-workflow`） |
+| 定设计 / 技术方案 / 边界 | `design-stage` |
+| 做游戏玩法 | `game-docs` + 对应的 `game-*` 设计 skill |
+| 写文档 | `docs-core` + `software-docs` / `game-docs` / `narrative-docs` |
+| 审代码 / 文档 / 方案 | `code-review` / `docs-audit` / `review` |
+| 定指标 / 判断检查是否形同虚设 | `verification-gates` |
+| 以上都不像 | 往下看「Skill 索引」，40 个全在里面 |
 
 ## 主流程
 
@@ -117,17 +29,29 @@ design-stage ──▶ review ──▶ roadmap-planning
                      （回流）
 ```
 
-| 阶段 | 入口做的事 | 出口交给谁 |
+| 阶段 | 做什么 | 出口 |
 |---|---|---|
-| 设计 | 输入 → 体验架构/职责设计/图设计 → 文档规则 | `review` 评审 → `roadmap-planning` 排期 |
-| 交付 | `worktree-workflow` → `execution-loop` → `code-review` → `git-commit` | `implementation-track` 更新验收状态 |
-| 反馈 | 收集证据 → 分类（通过/失败/偏差/过时） | 回流 `design-stage` / `roadmap-planning` / `execution-loop` |
+| 设计 | 输入 → 体验架构/职责设计/图设计 → 文档规则 | `review` → `roadmap-planning` |
+| 交付 | `worktree-workflow` → `execution-loop` → `code-review` → `git-commit` | `implementation-track` |
+| 反馈 | 收集证据 → 分类（通过/失败/偏差/过时） | 回流设计 / 规划 / 执行 |
 
-**设计输入**：`topic-research`（外部）、`code-digest`（现有代码）、`docs-audit`（文档现状）、`implementation-track`（验收现状）。
+## 常用引用文件
 
-**设计方法**：按项目类型选——软件用 `backend-design` / `software-docs` / `ui-baseline`；游戏用 `game-docs` / `game-combat-model` / `level-encounter-design`；叙事用 `narrative-docs`。跨类型的通用规则在 `docs-core` 与 `responsibility-design`。
+这些文件不在 skill 索引里（索引只列 `SKILL.md`），但常用：
 
-**验证与门槛**：`game-validation-design` 管游戏机制验证设计；`verification-gates` 管任何检查该定多严、是否自证、是否形同虚设。两者不重叠。
+| 文件 | 内容 |
+|---|---|
+| `docs-core/references/acceptance-taxonomy.md` | 验收类别与证据阶梯 |
+| `design-stage/references/decision-locks.md` | 不可逆决定与 kill criteria |
+| `game-validation-design/references/gameplay-testing.md` | 测试层、fixture、场景矩阵 |
+| `game-validation-design/references/visual-evidence.md` | 截图矩阵与前后对比 |
+| `game-validation-design/references/performance-budget.md` | 性能预算与测量 |
+| `game-animation-rig/references/procedural-proxy.md` | 程序化代理替代美术 |
+| `game-audio/references/audio-catalog.md` | 音频配置与候选库 |
+| `game-docs/references/design-patterns.md` | 游戏资源/随机/构筑模式 |
+| `git-commit/references/identity-fallback.md` | 提交身份缺失处理 |
+| `git-commit/references/windows-hygiene.md` | Windows 编码与行尾 |
+| `llm-integration/references/playtest-protocol.md` | LLM 试玩协议与回放 |
 
 ## Skill 索引
 
