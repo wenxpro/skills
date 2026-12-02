@@ -66,7 +66,7 @@
 - `game-docs`：玩法、关卡、数值、平衡与游戏验收
 - `software-docs`：软件项目文档；不用于剧本作品
 - `experience-architecture`：产品表面与导航，不用于故事结构
-- `validation-design`：假设、变量、失败判据、证据层级
+- `game-validation-design`：假设、变量、失败判据、证据层级
 - `docs-audit`：文档集审核
 - `roadmap-planning`：阶段与里程碑规划
 - `implementation-track`：验收状态与偏差记录

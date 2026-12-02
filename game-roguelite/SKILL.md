@@ -134,7 +134,7 @@ description: Roguelite 单局与构筑：单局节奏、奖励/升级、构筑�
 - 战斗模型/攻击时间轴 → `game-combat-model`
 - 单局反馈/音效/震屏 → `game-feel`
 - 内容表/验收 → `game-docs`
-- 验证计划/证据 → `validation-design`
+- 验证计划/证据 → `game-validation-design`
 
 ## 边界
 

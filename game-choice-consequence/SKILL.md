@@ -131,7 +131,7 @@ description: 选择与后果系统：选择节点、状态标记、信息差、�
 - 关卡/遭遇 → `level-encounter-design`
 - 数值/经济 → `game-systems-balance` / `game-combat-model`
 - 选择 UI/排版 → `ui-baseline`
-- 验证计划/证据 → `validation-design`
+- 验证计划/证据 → `game-validation-design`
 - 项目规则/验收 → `game-docs`
 
 ## 边界

@@ -7,7 +7,7 @@ description: 游戏 AI 设计：感知、目标选择、推进/撤退、难度�
 
 目标：AI 应制造**可归因、可反制**的压力，而不是靠作弊或随机送。
 
-本 skill 负责 AI 行为与公平性；LLM 接入用 `llm-integration`，平衡用 `game-systems-balance`，测试分层见 `validation-design`。
+本 skill 负责 AI 行为与公平性；LLM 接入用 `llm-integration`，平衡用 `game-systems-balance`，测试分层见 `game-validation-design`。
 
 ## 何时使用
 
@@ -71,7 +71,7 @@ description: 游戏 AI 设计：感知、目标选择、推进/撤退、难度�
 
 ## 交接
 
-- 测试分层：`validation-design`
+- 测试分层：`game-validation-design`
 - 难度目标/调参：`game-systems-balance`（AI 行为与公平性归本 skill）
 - 地图/遭遇：`level-encounter-design`
 - 战斗模型：`game-combat-model`

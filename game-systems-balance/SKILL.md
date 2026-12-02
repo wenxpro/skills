@@ -7,7 +7,7 @@ description: 系统平衡设计：战斗/经济/成长/难度/掉落的基准值
 
 目标：先定义**目标体验与基准值**，再调数字；避免“拍脑袋改数值”。
 
-本 skill 负责平衡方法与判据；战斗模型本身用 `game-combat-model`，验证实验与测试分层用 `validation-design`，AI 行为与公平性用 `game-ai-design`。
+本 skill 负责平衡方法与判据；战斗模型本身用 `game-combat-model`，验证实验与测试分层用 `game-validation-design`，AI 行为与公平性用 `game-ai-design`。
 
 ## 何时使用
 
@@ -76,7 +76,7 @@ description: 系统平衡设计：战斗/经济/成长/难度/掉落的基准值
 ## 交接
 
 - 战斗模型：`game-combat-model`
-- 验证/测试：`validation-design`
+- 验证/测试：`game-validation-design`
 - AI 行为/难度公平性：`game-ai-design`
 - Spec/验收：`game-docs`
 - 试玩结果：`feedback-stage`

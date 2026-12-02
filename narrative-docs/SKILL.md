@@ -85,4 +85,4 @@ description: 长剧本/叙事项目文档体系：Story Brief、World Bible、Ch
 - 不猜项目名、形式、长度、读者、当前阶段。
 - 不把项目内容写进 skill（skill 只读）。
 - 不把软件 PRD/架构/API/数据/安全模板塞进叙事项目。
-- 设计阶段：`design-stage`；评审 `review`；验证 `validation-design`；规划 `roadmap-planning`。
+- 设计阶段：`design-stage`；评审 `review`；验证 `game-validation-design`；规划 `roadmap-planning`。

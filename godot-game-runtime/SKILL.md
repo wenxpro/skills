@@ -133,7 +133,7 @@ description: Godot 4.x 运行时与工程集成：项目配置、InputMap、Anim
 - 3D 资产/重定向/脚底/AnimationTree 细节 → `game-animation-rig`
 - 打击反馈/hitstop/震屏/trail → `game-feel`
 - UI token/组件/无障碍 → `ui-baseline`
-- 验证计划/证据层级 → `validation-design`
+- 验证计划/证据层级 → `game-validation-design`
 - 项目文档/验收矩阵 → `game-docs`
 - 实现执行与提交 → `delivery-stage` / `git-commit`
 

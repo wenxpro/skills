@@ -138,7 +138,7 @@ description: 3D 角色/骨骼/动画管线：资产坐标与 scale、重定向�
 - 战斗时间轴/数值/克制 → `game-combat-model`
 - hitstop/震屏/闪白/trail → `game-feel`
 - 引擎工程、CLI、音频总线、导入 → `godot-game-runtime`
-- 验证计划/证据层级 → `validation-design`
+- 验证计划/证据层级 → `game-validation-design`
 - 项目动画规范/验收 → `game-docs`
 
 ## 边界

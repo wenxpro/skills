@@ -103,10 +103,10 @@ description: 软件项目文档体系与模板：PRD、架构、接口、数据�
 
 ## ADR 规则
 
-- 一个 ADR 只回答一个决策；写背景、备选、取舍、结论、后果、复审触发。
-- 不可逆决定（数据格式、公开接口、认证方式、供应商锁定）必须记 ADR。
-- 已实现但仍约束当前行为的 ADR 保持 active；被替代时标 `Superseded` 并链接新 ADR。
-- 模板见 `references/templates/adr.md`；复制为 `docs/08-adr/NNNN-<slug>.md`。
+写法、不可逆判据、状态与归档规则见 `docs-core` 的「ADR 写法 / 实施记录 / 归档」；本 skill 只提供模板与目录约定。
+
+- 模板：`references/templates/adr.md`，复制为 `docs/08-adr/NNNN-<slug>.md`。
+- 编号四位、按创建顺序递增，不复用已删除的编号。
 
 ## 检查表
 

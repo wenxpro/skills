@@ -135,7 +135,7 @@ description: 游戏打击与反馈：contact 帧对齐、hitstop、镜头震动�
 - 动画资产/状态机/接触事件 → `game-animation-rig`
 - 音频总线/持久化/headless → `godot-game-runtime`
 - UI 可读性/字号/无障碍 → `ui-baseline`
-- 验证计划/证据层级 → `validation-design`
+- 验证计划/证据层级 → `game-validation-design`
 - 项目验收/调参表 → `game-docs`
 
 ## 边界
