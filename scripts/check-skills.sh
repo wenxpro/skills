@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# CI 检查：skill 结构、frontmatter、本机路径、相对链接、废弃术语。
+# CI 检查：skill 结构、frontmatter、体积预算、本机路径、相对链接、废弃术语、引用文件可发现。
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
 
-# 1. 每个 skill 目录：SKILL.md 存在、name 匹配目录、description 存在且不超 1024 字符
+# 1. 每个 skill 目录：SKILL.md 存在、name 匹配目录、description ≤ 512 字符、SKILL.md ≤ 220 行
 for d in */; do
   d=${d%/}
   case "$d" in
@@ -18,8 +18,13 @@ for d in */; do
   desc=$(sed -n 's/^description: //p' "$d/SKILL.md" | head -1)
   [ -n "$desc" ] || err "$d: missing description"
   len=${#desc}
-  [ "$len" -le 1024 ] || err "$d: description too long ($len > 1024)"
+  [ "$len" -le 512 ] || err "$d: description too long ($len > 512)"
+  lines=$(awk 'END { print NR }' "$d/SKILL.md")
+  [ "$lines" -le 220 ] || err "$d: SKILL.md too long ($lines > 220 lines)"
 done
+
+readme_lines=$(awk 'END { print NR }' README.md)
+[ "$readme_lines" -le 160 ] || err "README.md too long ($readme_lines > 160 lines)"
 
 # 2. SKILL.md 不得出现本机绝对路径（示例行除外）；standards 属偏好层，允许项目配置路径
 while IFS= read -r line; do
@@ -41,7 +46,7 @@ check_links() {
   done < <(grep -oE '\]\([^)#]+\)' "$file" | sed -E 's/^\]\(//; s/\)$//')
 }
 
-for f in README.md */SKILL.md */standards.md; do
+for f in README.md SKILLS.md */SKILL.md */standards.md; do
   [ -f "$f" ] && check_links "$f"
 done
 
@@ -55,9 +60,17 @@ done < <(
     | grep -v -E '旧词|原词|迁移|替代|不要写|反例'
 )
 
-# 5. README 索引与 frontmatter 同步（生成器见 scripts/gen-readme-index.sh）
+# 5. SKILLS.md 索引与 frontmatter 同步（生成器见 scripts/gen-readme-index.sh）
 bash scripts/gen-readme-index.sh --check >/dev/null 2>&1 \
-  || err "README skill index stale: run bash scripts/gen-readme-index.sh"
+  || err "SKILLS.md skill index stale: run bash scripts/gen-readme-index.sh"
+
+# 6. 引用文件可发现：skill 下除 SKILL.md / standards.md 外的 .md 必须被其他 .md 按文件名提及；
+#    一次性审计快照与未引用草稿留在活跃目录只会制造噪音。
+while IFS= read -r f; do
+  base=$(basename "$f")
+  grep -rFq --include='*.md' --exclude-dir=.git --exclude="$base" -e "$base" . 2>/dev/null \
+    || err "unreferenced doc: $f (basename '$base' not mentioned by any other .md)"
+done < <(find . -mindepth 3 -name '*.md' -not -path './.git/*' | sort)
 
 if [ "$fail" -ne 0 ]; then
   echo "skills check failed"

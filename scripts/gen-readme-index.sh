@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 生成 README 的「Skill 索引」节：定位文本取自各 SKILL.md description 的首句，
+# 生成 SKILLS.md（Skill 索引）：定位文本取自各 SKILL.md description 的首句，
 # 分类映射在本脚本内维护。--check 模式只校验同步，不写文件。
 set -uo pipefail
 
@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 BEGIN_MARK='<!-- BEGIN GENERATED: skill-index -->'
 END_MARK='<!-- END GENERATED: skill-index -->'
-README=README.md
+INDEX=SKILLS.md
 
 # 分类映射：每行「分类名 skill1 skill2 ...」。新增 skill 必须登记到这里。
 #
@@ -50,8 +50,7 @@ ghost=$(comm -23 <(echo "$listed") <(echo "$actual"))
 
 # 生成索引节
 section=$(mktemp)
-expected=
-trap 'rm -f "$section" ${expected:+"$expected"}' EXIT
+trap 'rm -f "$section"' EXIT
 while read -r cat skills; do
   printf '### %s\n\n| Skill | 定位 |\n|---|---|\n' "$cat"
   for d in $skills; do
@@ -64,24 +63,27 @@ while read -r cat skills; do
   printf '\n'
 done < <(mapping) > "$section"
 
-grep -qF "$BEGIN_MARK" "$README" || fail "README 缺少生成标记: $BEGIN_MARK"
-grep -qF "$END_MARK" "$README" || fail "README 缺少生成标记: $END_MARK"
-
-# 拼接期望的完整 README
 expected=$(mktemp)
-awk -v b="$BEGIN_MARK" -v e="$END_MARK" -v f="$section" '
-  $0 == b { print; while ((getline line < f) > 0) print line; close(f); skip = 1; next }
-  $0 == e { skip = 0 }
-  !skip { print }
-' "$README" > "$expected"
+trap 'rm -f "$section" "$expected"' EXIT
+{
+  cat <<'HEADER'
+# Skill 索引
+
+> 本文件由 `scripts/gen-readme-index.sh` 从各 SKILL.md 的 `description` 首句生成，勿手改。分类映射在脚本内维护；新增 skill 需登记后运行 `bash scripts/gen-readme-index.sh` 重新生成，CI 会校验同步。README 只做任务导航。
+
+HEADER
+  printf '%s\n' "$BEGIN_MARK"
+  cat "$section"
+  printf '%s\n' "$END_MARK"
+} > "$expected"
 
 if [ "${1:-}" = --check ]; then
-  if ! diff -q "$README" "$expected" >/dev/null; then
-    fail "README 索引与 frontmatter 不同步，运行 bash scripts/gen-readme-index.sh 重新生成"
+  [ -f "$INDEX" ] || fail "$INDEX 不存在，运行 bash scripts/gen-readme-index.sh 重新生成"
+  if ! diff -q "$INDEX" "$expected" >/dev/null; then
+    fail "$INDEX 与 frontmatter 不同步，运行 bash scripts/gen-readme-index.sh 重新生成"
   fi
-  echo "readme index in sync"
+  echo "skill index in sync"
 else
-  mv "$expected" "$README"
-  trap 'rm -f "$section"' EXIT
-  echo "readme index regenerated"
+  mv "$expected" "$INDEX"
+  echo "skill index regenerated"
 fi

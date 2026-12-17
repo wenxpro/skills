@@ -53,6 +53,14 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 6. 高风险/触发重叠：行为评估（有效性）
 7. 输出报告
 
+## 仓库架构约定
+
+- 三层协议：设计 → 评审 → 验收；规划、交付、反馈是外围阶段，不塞进三层。
+- 垂直领域用三件套挂接：`design`（方法/默认值/失败模式）、`review`（角色/否决/证据）、`acceptance`（AC 类别/证据/样例）。
+- 当前切片：`game-docs`（游戏）、`narrative-docs`（长剧本/叙事）、`software-docs`（软件文档）、`backend-design`（后端）、`ui-baseline`（前端/UI）。
+- 验收类别与证据阶梯统一在 `docs-core/references/acceptance-taxonomy.md`；垂直 skill 只引用，不重复维护。
+- 新增垂直领域时先判断能否复用现有切片；只有在触发边界独立时才新建 skill。
+
 ## 第一步：结构扫描
 
 逐个 skill 检查：
