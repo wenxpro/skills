@@ -9,7 +9,7 @@ description: LLM 调用集成：模型档探测、受约束输出、失败降级
 
 本 skill 的顺序是：**先验证模型行为，再定义适配边界，最后用失败路径和回放证明系统可靠。**
 
-> 通用层只写与供应商无关的规则。领域约定在 [`standards.md`](standards.md)；验证步骤在 [`references/probe-checklist.md`](references/probe-checklist.md)；故障速查在 [`references/failure-modes.md`](references/failure-modes.md)；具体运行时、模型、字段与命令在 [`examples/`](examples/)；配置模板在 [`templates/model-profile.json`](templates/model-profile.json)。
+> 通用层只写与供应商无关的规则。领域约定在 [`standards.md`](standards.md)；验证步骤在 [`references/probe-checklist.md`](references/probe-checklist.md)；故障速查在 [`references/failure-modes.md`](references/failure-modes.md)；具体运行时、模型、字段与命令在 [`examples/`](examples/)（如 [local-openai-compatible.md](examples/local-openai-compatible.md)）；配置模板在 [`templates/model-profile.json`](templates/model-profile.json)。
 
 ## 何时使用
 
