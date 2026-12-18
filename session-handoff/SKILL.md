@@ -167,3 +167,4 @@ description: 会话边界与外部记忆：判断继续当前会话还是新开�
 | `git-commit` | 切换前提交/保存 |
 | `review` | 需要决策评审时使用 |
 | `docs-audit` | 检查长期记忆是否过期/漂移 |
+| `recurrence-guard` | 反复出现的错误要沉淀为防复发约束（脚本/测试/runbook/`.notes`/规则），不留在一次性 handoff 里 |

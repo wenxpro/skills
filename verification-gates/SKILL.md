@@ -187,3 +187,4 @@ description: 可度量门槛的设计与审计：把「看起来对」变成「�
 | 文档集有没有过时与矛盾 | `docs-audit` |
 | 实验要观察什么、证据够不够 | `game-validation-design` |
 | 验收项现在是哪个状态 | `implementation-track` |
+| 同一错误反复出现、要把纠正落到检查或规则 | `recurrence-guard` |

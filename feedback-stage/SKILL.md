@@ -62,3 +62,4 @@ description: 反馈阶段 playbook：收集测试、试玩、审查与文档证�
 - 上一阶段：`delivery-stage`
 - 下一阶段：`design-stage` / `roadmap-planning` / `execution-loop`
 - 会话切换/交接：`session-handoff`
+- 同一错误重复出现或跨设备复发：`recurrence-guard`（把纠正落到长期落点，不留在反馈报告里）

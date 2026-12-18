@@ -13,6 +13,7 @@
 | 做游戏玩法 | `game-docs` + 对应的 `game-*` 设计 skill |
 | 写文档 | `docs-core` + `software-docs` / `game-docs` / `narrative-docs` |
 | 审代码 / 文档 / 方案 | `code-review` / `docs-audit` / `review` |
+| 反复出错 / 跨设备复发 | `recurrence-guard` |
 | 定指标 / 判断检查是否形同虚设 | `verification-gates` |
 | 以上都不像 | 看 [SKILLS.md](SKILLS.md) 的完整索引 |
 
@@ -41,6 +42,7 @@
 - **交互边界**：设计/方案/范围/取舍先问；执行/提交/推送直接做到目标，只在真实阻塞时停。
 - **不可逆操作**：force push、删分支/数据、部署、密钥操作必须先问。
 - 文档槽位、单一事实源、状态语义、验收编号与优先级见 `docs-core`；仓库术语见 `skill-audit/references/terminology.md`；提交与推送见 `git-commit`。
+- 纠错落点：反复出现的错误按 `recurrence-guard` 分流——换机器仍成立的项目要求进项目 README/脚本/CI，本机设备/网络事实进工作区 `.notes/<topic>/`，只有跨机器通用的规则才进 `skills/`。
 
 ## 安装
 
