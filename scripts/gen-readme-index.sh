@@ -24,7 +24,7 @@ INDEX=SKILLS.md
 mapping() {
   cat <<'EOF'
 阶段流程 design-stage delivery-stage feedback-stage
-执行与提交 execution-loop worktree-workflow git-commit
+执行与提交 execution-loop worktree-workflow git-commit secret-handling
 审查与验证 code-review docs-audit review
 文档体系 docs-core software-docs game-docs narrative-docs
 设计方法 backend-design responsibility-design experience-architecture ui-baseline roadmap-planning

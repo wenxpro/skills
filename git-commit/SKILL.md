@@ -31,7 +31,7 @@ description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生�
 3. **检查无关文件**：`.DS_Store`、构建产物、依赖目录、日志等不应进仓库，自动排除并告知（必要时更新 `.gitignore`），不因此中断；用户的未提交工作不碰。
 4. **生成 message**：按 `standards.md` 的格式生成。
 5. **确认提交身份**：`git var GIT_COMMITTER_IDENT` 失败或 name/email 缺失时，按 [references/identity-fallback.md](references/identity-fallback.md) 从同机兄弟仓库沿用最高频身份，只写当前仓库本地；不问用户、不改全局。
-6. **执行提交与推送**：`git add` + `GIT_EDITOR=true git commit -m "<message>"`，随后 `git push`（按项目远程配置）。
+6. **执行提交与推送**：先跑项目规定的提交前检查（如项目提供的 precommit 脚本；推送前按项目要求跑干净环境变体），通过后再 `git add` + `GIT_EDITOR=true git commit -m "<message>"`，随后 `git push`（按项目远程配置）。
 
 ## 操作流程（多仓库）
 
@@ -85,3 +85,4 @@ description: Git 提交（单仓库/多仓库）：按 Conventional Commits 生�
 | `cross-project-integration` | 跨仓库接口版本与合并顺序 |
 | `implementation-track` | 验收状态更新 |
 | `feedback-stage` | 交付结果回流 |
+| `secret-handling` | 凭据/token 不入库、不进命令与日志；远程认证方式选择 |

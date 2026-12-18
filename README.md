@@ -9,6 +9,7 @@
 | 我要… | 直接用 |
 |---|---|
 | 写代码 / 改项目 | `delivery-stage` → `execution-loop`（隔离写任务用 `worktree-workflow`） |
+| 处理密钥 / 凭据 | `secret-handling` |
 | 定设计 / 技术方案 / 边界 | `design-stage` |
 | 做游戏玩法 | `game-docs` + 对应的 `game-*` 设计 skill |
 | 写文档 | `docs-core` + `software-docs` / `game-docs` / `narrative-docs` |
