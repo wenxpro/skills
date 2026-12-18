@@ -29,6 +29,12 @@
 | 「验收失败/文档过时，下一步怎么处理」 | feedback-stage | implementation-track、docs-audit |
 | 「这个会话太长了，要不要开新窗口」 | session-handoff | execution-loop、worktree-workflow、feedback-stage |
 | 「怎么把当前状态交接给新会话」 | session-handoff | docs-core、execution-loop、worktree-workflow |
+| 「又错了，上次也这样，别再犯」 | recurrence-guard | execution-loop、session-handoff、feedback-stage |
+| 「这个错误换设备后又出现，怎么防止再犯」 | recurrence-guard | session-handoff、execution-loop |
+| 「单个普通 bug，修掉就行」 | execution-loop | recurrence-guard、feedback-stage |
+| 「API token 怎么存，不能写进日志」 | secret-handling | git-commit、recurrence-guard |
+| 「怀疑密钥泄露了，先做什么」 | secret-handling | recurrence-guard、backend-design |
+| 「这个泄露又发生了」 | secret-handling + recurrence-guard | execution-loop |
 | 「要改代码/文档/配置，先做什么」 | worktree-workflow | git-commit、code-review |
 | 「讨论完了开始写，什么时候建 worktree」 | worktree-workflow | session-handoff、git-commit |
 | 「两个会话同时改这个仓库，怎么隔离」 | worktree-workflow | session-handoff、git-commit |

@@ -2,6 +2,14 @@
 # CI 检查：skill 结构、frontmatter、体积预算、本机路径、相对链接、废弃术语、引用文件可发现。
 set -uo pipefail
 
+# 长度预算按字符计，不随调用环境 locale 变化（C locale 下中文会被按字节算）。
+for _loc in C.UTF-8 en_US.UTF-8; do
+  if LC_ALL="$_loc" locale charmap >/dev/null 2>&1; then
+    export LC_ALL="$_loc"
+    break
+  fi
+done
+
 cd "$(dirname "$0")/.."
 fail=0
 err() { echo "FAIL: $*"; fail=1; }

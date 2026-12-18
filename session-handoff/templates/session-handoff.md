@@ -82,3 +82,12 @@
 - 失败尝试（一句话）：
 - 环境差异：
 - 相关 skill：
+
+## 10. 可直接粘贴到新会话的提示词
+
+```text
+目标：<目标 / DoD>
+先读：<session-handoff.md / 设计或验收文档路径>
+第一条命令：<command>
+验证方式：<test / check command>
+```

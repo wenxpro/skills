@@ -66,7 +66,7 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 逐个 skill 检查：
 
 - 目录名 = frontmatter `name`（小写字母数字、单连字符）
-- `description` 写清触发场景与「不适用」，长度 ≤1024
+- `description` 写清触发场景与「不适用」，长度 ≤512（与 `scripts/check-skills.sh` 一致）
 - 引用的文件都存在（`standards.md`、`templates/...`、`scripts/...`）
 - `standards.md` 可整体替换：通用流程不依赖其具体条款
 - 无本机绝对路径；示例用 `<target>`、`<project>`
