@@ -1,6 +1,6 @@
 ---
 name: narrative-docs
-description: 长剧本/叙事项目文档体系：Story Brief、World Bible、Character Bible、Structure、Scene Cards、Voice Guide、Continuity、Revision、Read-through；基于 docs-core 的 7 类槽位。适用于长篇小说、电影/剧集剧本、视觉小说、叙事游戏的故事文档，以及把散乱设定重构为可维护文档；不适用于软件项目文档（software-docs）、游戏玩法/关卡/数值/平衡（game-docs）、产品表面/导航（experience-architecture）、文档集审核（docs-audit）、排期（roadmap-planning）、验收状态跟踪（implementation-track）。Narrative docs / story bible / screenplay / script.
+description: 长剧本/叙事项目文档：默认 Brief 轻量（Story Brief + 当前阶段必要的结构/场景文档）；长篇、分支或正式协作时按 docs-core 7 类槽位展开 World Bible、Character Bible、Structure、Scene Cards、Voice Guide、Continuity、Revision、Read-through。适用于长篇小说、电影/剧集剧本、视觉小说、叙事游戏的故事文档，以及把散乱设定重构为可维护文档；不适用于软件项目文档（software-docs）、游戏玩法/关卡/数值/平衡（game-docs）、产品表面/导航（experience-architecture）、文档集审核（docs-audit）、排期（roadmap-planning）、验收状态跟踪（implementation-track）。Narrative docs / story bible / screenplay / script.
 ---
 
 # Narrative Docs
@@ -26,7 +26,7 @@ description: 长剧本/叙事项目文档体系：Story Brief、World Bible、Ch
 
 ## 核心规则
 
-1. **先短后长。** Story Brief 保持一页；结构与场景卡只在当前阶段需要时展开。
+1. **默认 Brief，先短后长。** Story Brief 保持一页；结构与场景卡只在当前阶段需要时展开；默认只保留当前阶段 1~3 份主题文档，命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界或进入长篇/分支正式生产时，才展开下面的完整槽位。
 2. **事实与可能性分开。** `canon` 只写已确定的事实；草稿想法标为 `assumption`，不要混进连续性台账。
 3. **只写当前阶段需要的。** 不提前写完全部人物小传、全部场景卡、全部世界观。
 4. **场景有转折。** 每场写清目标、阻碍、转折、选择、后果；没有转折的场景合并或删。
@@ -41,7 +41,7 @@ description: 长剧本/叙事项目文档体系：Story Brief、World Bible、Ch
 
 ## 文档结构
 
-编号与槽位映射见 [docs-core/standards.md](../docs-core/standards.md) 的 Narrative 表。模板在 `references/templates/`，流程见 [workflow.md](workflow.md)。
+System 模式的编号与槽位映射见 [docs-core/standards.md](../docs-core/standards.md) 的 Narrative 表；默认 Brief 不强制以下编号，可用 Story Brief、当前结构/场景表等少量主题文档。模板在 `references/templates/`，流程见 [workflow.md](workflow.md)。
 
 | 编号 | 文件 | 槽位 | 作用 |
 |---|---|---|---|

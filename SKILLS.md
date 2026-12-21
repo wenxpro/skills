@@ -32,10 +32,10 @@
 
 | Skill | 定位 |
 |---|---|
-| `docs-core` | 通用文档体系规则：7 类文档（入口/假设/规则/验收/决策/证据/检查）、单一事实源、行为变更三件套、状态语义、验收类别 |
-| `software-docs` | 软件项目文档体系与模板：PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据；槽位规则见 docs-core |
-| `game-docs` | 游戏项目文档体系：Run Brief、Design Spec、验收矩阵、ADR、试玩；含 M0/M1/M2 与 P0/P1 约定 |
-| `narrative-docs` | 长剧本/叙事项目文档体系：Story Brief、World Bible、Character Bible、Structure、Scene Cards、Voice Guide、Continuity、Revision、Read-through；基于 docs-core 的 7 类槽位 |
+| `docs-core` | 通用文档规则：默认 Brief 轻量（少量主题文档 + 单一事实源 + 硬预算），仅命中承诺/协作/不可逆/举证边界时升级 System 7 槽位（入口/假设/规则/验收/决策/证据/检查） |
+| `software-docs` | 软件项目文档：默认 Brief 轻量（1~4 份主题文档 + 硬预算）；命中承诺/协作/不可逆/举证边界时按 docs-core 7 槽位展开 PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据模板 |
+| `game-docs` | 游戏项目文档：默认 Brief 轻量（一页 Run Brief + 当前里程碑的规则/最小验收，可配合少量主题文档）；仅命中承诺/协作/不可逆/举证边界时展开完整体系（GDD、验收矩阵、ADR、试玩） |
+| `narrative-docs` | 长剧本/叙事项目文档：默认 Brief 轻量（Story Brief + 当前阶段必要的结构/场景文档）；长篇、分支或正式协作时按 docs-core 7 类槽位展开 World Bible、Character Bible、Structure、Scene Cards、Voice Guide、Continuity、Revision、Read-through |
 
 ### 设计方法
 

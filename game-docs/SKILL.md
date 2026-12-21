@@ -1,6 +1,6 @@
 ---
 name: game-docs
-description: 游戏项目文档体系：Run Brief、Design Spec、验收矩阵、ADR、试玩；含 M0/M1/M2 与 P0/P1 约定。槽位定义见 docs-core。适用于新游戏立项、写/重构 GDD、定义验收、记录试玩；不适用于纯代码、多屏幕体验架构（experience-architecture）、纯叙事/剧本文档（narrative-docs）、文档集审核（docs-audit）、规划（roadmap-planning）、跟踪（implementation-track）、纯表达润色（human-writing）。Game docs / GDD / spec / acceptance / playtest.
+description: 游戏项目文档：默认 Brief 轻量（一页 Run Brief + 当前里程碑的规则/最小验收，可配合少量主题文档）；仅命中承诺/协作/不可逆/举证边界时展开完整体系（GDD、验收矩阵、ADR、试玩）。适用于新游戏立项、写/重构 GDD、定义验收、记录试玩；不适用于纯代码、多屏幕体验架构（experience-architecture）、纯叙事/剧本文档（narrative-docs）、文档集审核（docs-audit）、规划（roadmap-planning）、跟踪（implementation-track）、纯表达润色（human-writing）。Game docs / GDD / spec / acceptance / playtest.
 ---
 
 # Game Docs
@@ -21,10 +21,10 @@ description: 游戏项目文档体系：Run Brief、Design Spec、验收矩阵�
 
 ## 核心规则
 
-1. **先短后长**：循环没被验证前，Run Brief 保持一页；需要实现和验收时，才写精确的 Design Spec。
+1. **默认 Brief，先短后长**：循环没被验证前，Run Brief 保持一页；需要实现和验收时，才补当前里程碑的可判定规则与最小验证。只有命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界，才进入完整文档体系，不提前铺开模板、验收矩阵或试玩档案。
 2. **只写当前里程碑**：当前循环未验证前，不提前写更长的单局模式、Boss、多角色。
 3. **每条 P0 规则都有验收用例**：无法测试就不是规则。
-4. **每个里程碑评审**：用 `review` skill 的 `profiles/game.md`；设计模式对照 `references/design-patterns.md`。
+4. **按风险评审**：需要正式评审时用 `review` skill 的 `profiles/game.md`；单人原型可用测试与试玩结论代替正式评审档案，System 模式再留评审记录。设计模式对照 `references/design-patterns.md`。
 5. **不复制其他项目的内容**：模板只给结构，内容必须项目自己填。
 6. **写进目标项目的 `docs/`**，不写进 skill 目录。
 7. **多屏幕/入口先画体验架构。** 涉及首页、配置、暂停、结算、设置、试炼等产品表面时，先用 `experience-architecture` 写一页 Experience Map；游戏内容仍由本 skill 负责。
@@ -32,7 +32,7 @@ description: 游戏项目文档体系：Run Brief、Design Spec、验收矩阵�
 
 ## 文档结构
 
-编号与槽位映射见 `docs-core/standards.md` 的 Game 表（00~05、07；06 可选）。模板在 `references/templates/`（决策记录模板 `04-adr/0000-adr-template.md`）：填法见各模板开头，完整流程见 `workflow.md`，完成检查见 `references/templates/07-checklists/checklists.md`。
+默认 Brief 不强制下面的编号：用 1~3 份主题文档（如 README / Run Brief / 当前 Design Spec）即可，职责不混、证据留在测试与提交里。进入 System 模式后，再按 `docs-core/standards.md` 的 Game 表（00~05、07；06 可选）与 `references/templates/` 展开（决策记录模板 `04-adr/0000-adr-template.md`）；填法见各模板开头，完整流程见 `workflow.md`，完成检查见 `references/templates/07-checklists/checklists.md`。
 
 跨项目的游戏设计模式见 `references/design-patterns.md`：单局结构、决策密度、威胁-成长、空间-胜负、变换规则、证据阶梯、可归因失败、表现-规则分离、平衡基准值、错误预防与恢复、资源经济（来源/消耗/回收）、随机性约束、构筑因子阶段。写 Spec 或评审时先对一遍，不要把模式当项目规则。
 

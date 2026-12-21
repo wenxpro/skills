@@ -15,6 +15,7 @@ description: 验收跟踪与偏差记录：状态（◻/🔄/✅/❌）、四段
 
 | 文档结构 | profile | 验收依据 |
 |---|---|---|
+| 少量主题文档（Brief：README / DESIGN / MVP 等） | **brief** | README / MVP 的验证命令与预期；测试输出、CI 与提交即可作证据，不强制 `AC-*` 矩阵 |
 | `docs/00-README.md` + 00~05、07 | **game** | `03-acceptance.md` 的验收跟踪 + `AC-*` 用例 |
 | PRD + 设计文档（可选包级 `DESIGN.md`） | **software** | PRD / 设计文档 / 验证清单 |
 | 不确定 | — | 先问用户，不要猜 |

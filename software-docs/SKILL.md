@@ -1,6 +1,6 @@
 ---
 name: software-docs
-description: 软件项目文档体系与模板：PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据；槽位规则见 docs-core。适用于新软件项目立项、重构设计文档、定义验收、准备设计评审与交接；不适用于游戏文档（game-docs）、长篇小说/剧本等叙事项目（narrative-docs）、具体接口/数据/安全设计方法（backend-design）、UI 规范（ui-baseline）、纯代码修复、文档集审核（docs-audit）、排期（roadmap-planning）、验收跟踪（implementation-track）、纯表达润色（human-writing）。
+description: 软件项目文档：默认 Brief 轻量（1~4 份主题文档 + 硬预算）；命中承诺/协作/不可逆/举证边界时按 docs-core 7 槽位展开 PRD、架构、接口、数据、安全、运行手册、验收、ADR 与证据模板。适用于新软件项目立项、重构设计文档、定义验收、准备设计评审与交接；不适用于游戏文档（game-docs）、长篇小说/剧本等叙事项目（narrative-docs）、具体接口/数据/安全设计方法（backend-design）、UI 规范（ui-baseline）、纯代码修复、文档集审核（docs-audit）、排期（roadmap-planning）、验收跟踪（implementation-track）、纯表达润色（human-writing）。
 ---
 
 # Software Docs
@@ -31,7 +31,7 @@ description: 软件项目文档体系与模板：PRD、架构、接口、数据�
 ## 核心规则
 
 1. **一个事实一个槽位。** 行为在规则，验收在验收，证据在证据；其他文档只引用。
-2. **先短后长。** 先写一页 PRD 和架构边界；接口、数据、安全、运行手册只在项目实际需要时展开，不写空模板。
+2. **默认 Brief，先短后长。** 默认只保留 1~4 份主题文档（如 README / DESIGN / MVP / FORMAT）并设硬预算；只有命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界，才展开完整槽位与模板，不写空模板。
 3. **规则可判定。** 每条 P0 规则能映射到至少一个 `AC-*`；无法判定的规则先改写成可观察行为。
 4. **验收有证据。** 每条 `AC-*` 指定证据类型；没有证据只能标「待补证据」，不能算通过。
 5. **写进目标项目。** 文档写到项目的 `docs/`，不写进 skill 目录；模板只提供结构。
@@ -44,7 +44,7 @@ description: 软件项目文档体系与模板：PRD、架构、接口、数据�
 
 ## 文档映射
 
-槽位定义见 `docs-core`；软件项目默认文件如下。小项目可裁剪，但槽位职责不能混。
+槽位定义见 `docs-core`；下表用于 **System 模式**，Brief 模式不强制此结构。System 模式小项目可裁剪，但槽位职责不能混。
 
 | 槽位 | 文件 | 说明 |
 |---|---|---|
@@ -60,13 +60,15 @@ description: 软件项目文档体系与模板：PRD、架构、接口、数据�
 | 证据 | `docs/09-reviews/` | 设计评审、代码审查、上线评审记录 |
 | 证据 | `docs/10-evidence/` | 测试报告、基准、威胁模型确认、迁移演练、截图 |
 
-裁剪规则：
+先按 [docs-core 文档模式](../docs-core/references/doc-mode.md) 选档：
 
-- 单机小工具：`00 / 01 / 07` 足够；有不可逆决定再加 ADR。
-- 有服务端或数据库：补 `02 / 03 / 04`。
-- 涉及账号、支付、PII、对外接口：补 `05`；上线前补 `06`。
-- UI 项目：在 `02-ARCHITECTURE.md` 引用 `docs/UI-SPEC.md`，不把视觉规范塞进架构文档。
-- 跨团队/跨仓库：接口登记另用 `cross-project-integration` 的表，`03-INTERFACE.md` 只保留本项目视角。
+- **Brief（默认）**：单机小工具、个人项目、探索期只保留 1~4 份主题文档与项目自定硬预算；不建空槽位、独立评审/证据目录。
+- **System**：命中承诺/协作/不可逆/举证边界后按上表展开，并按需裁剪：
+  - 有服务端或数据库：补 `02 / 03 / 04`。
+  - 涉及账号、支付、PII、对外接口：补 `05`；上线前补 `06`。
+  - 有不可逆决定：加 `08-adr/`。
+  - UI 项目：在 `02-ARCHITECTURE.md` 引用 `docs/UI-SPEC.md`，不把视觉规范塞进架构文档。
+  - 跨团队/跨仓库：接口登记另用 `cross-project-integration` 的表，`03-INTERFACE.md` 只保留本项目视角。
 
 ## 规则文档的切分轴
 
@@ -99,11 +101,12 @@ description: 软件项目文档体系与模板：PRD、架构、接口、数据�
 - 验收类别：功能、UI、无障碍、安全、性能、可靠性、数据、兼容、合规、运维。
 - 证据阶梯：静态检查 → 单元测试 → 集成/接口测试 → 端到端/真机 → 线上观察。
 - 规则：`SKIP` 不等于通过；`N/A` 必须写原因和批准人；非功能项没有证据只能「有条件通过」。
+- Brief 模式下验收可以是 README/MVP 里的验证命令与预期，证据直接用测试输出、CI 与提交记录，不强制 `AC-*` 矩阵或独立证据目录。
 - 详细定义见 `docs-core/references/acceptance-taxonomy.md`。
 
 ## ADR 规则
 
-写法、不可逆判据、状态与归档规则见 `docs-core` 的「ADR 写法 / 实施记录 / 归档」；本 skill 只提供模板与目录约定。
+写法、不可逆判据、状态与归档规则见 `docs-core` 的「ADR 写法 / 实施记录 / 归档」；本 skill 只提供 System 模式的模板与目录约定。Brief 模式的决策追加在 DESIGN 的决策记录节，不拆文件。
 
 - 模板：`references/templates/adr.md`，复制为 `docs/08-adr/NNNN-<slug>.md`。
 - 编号四位、按创建顺序递增，不复用已删除的编号。

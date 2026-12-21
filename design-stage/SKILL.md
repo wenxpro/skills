@@ -20,6 +20,7 @@ description: 设计阶段 playbook：选择调研/代码/文档/验收输入，�
 2. 约束、决策人与时间盒
 3. 需要的输入已列，不凭记忆设计
 4. 评审方式与参与角色已定
+5. 文档档位：默认 Brief（少量主题文档 + 硬预算）；仅命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的边界时才按 System 文档体系推进
 
 不适用：代码实现 → `delivery-stage`；代码审查 → `code-review`；验收状态 → `implementation-track`；单点方法问答 → 对应专业 skill。
 
@@ -41,7 +42,7 @@ description: 设计阶段 playbook：选择调研/代码/文档/验收输入，�
 | 体验架构 | 产品表面、导航、状态所有权、生命周期 | `experience-architecture` |
 | 职责设计 | 上下文、模块所有权、依赖方向、接口、状态边界 | `responsibility-design` |
 | 跨项目协作 | 上下游、接口登记、依赖矩阵、集成计划 | `cross-project-integration` |
-| 文档规则 | 行为规则、验收、ADR、文档槽位 | `game-docs` / `docs-core` |
+| 文档规则 | 行为规则、验收、ADR、文档槽位 | 先按 `docs-core` 文档模式选 Brief/System；System 才按需用 `game-docs` / `software-docs` / `narrative-docs` |
 
 规则：
 

@@ -40,7 +40,7 @@ description: 交付阶段 playbook：确认设计与规划入口，按工作包�
 | 配置 / 数值 | 配置校验 + 默认值 / 边界 + `code-review` |
 | 状态 / 计时 / 随机 | 重开 / 恢复 / 随机复现一致性 + `code-review` |
 | 测试本身 | 断言质量、失败路径、`code-review` |
-| 文档 | `docs-core` 行为变更三件套；按需 `docs-audit` |
+| 文档 | Brief 同步规则/验证说明；System 走 `docs-core` 行为变更三件套；按需 `docs-audit` |
 | 跨项目接口 | 生产者检查 + 消费者检查 + 集成计划 + 跨项目交接 |
 | 每次提交 | `git-commit` |
 

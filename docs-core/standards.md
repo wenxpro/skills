@@ -1,6 +1,6 @@
 # 文档槽位映射
 
-本文件把 7 个槽位映射到具体编号/文件。其他团队可整体替换，`SKILL.md` 不受影响。
+本文件把 7 个槽位映射到具体编号/文件，用于 **System 模式**；Brief 模式不强制按编号拆文件，可用 1~4 份主题文档（如 README / DESIGN / MVP / FORMAT），判据见 [doc-mode.md](references/doc-mode.md)。其他团队可整体替换，`SKILL.md` 不受影响。
 
 ## Game（00~05、07；06 为可选遗留槽位，配合 game-docs）
 
