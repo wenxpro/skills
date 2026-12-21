@@ -26,6 +26,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| `docs-core/references/doc-mode.md` | 文档模式 Brief/System 判据与升降档 |
 | `docs-core/references/acceptance-taxonomy.md` | 验收类别与证据阶梯 |
 | `design-stage/references/decision-locks.md` | 不可逆决定与 kill criteria |
 | `game-validation-design/references/gameplay-testing.md` | 测试层、fixture、场景矩阵 |
@@ -42,7 +43,7 @@
 
 - **交互边界**：设计/方案/范围/取舍先问；执行/提交/推送直接做到目标，只在真实阻塞时停。
 - **不可逆操作**：force push、删分支/数据、部署、密钥操作必须先问。
-- 文档槽位、单一事实源、状态语义、验收编号与优先级见 `docs-core`；仓库术语见 `skill-audit/references/terminology.md`；提交与推送见 `git-commit`。
+- 文档档位（默认 Brief）、槽位、单一事实源、状态语义、验收编号与优先级见 `docs-core`；仓库术语见 `skill-audit/references/terminology.md`；提交与推送见 `git-commit`。
 - 纠错落点：反复出现的错误按 `recurrence-guard` 分流——换机器仍成立的项目要求进项目 README/脚本/CI，本机设备/网络事实进工作区 `.notes/<topic>/`，只有跨机器通用的规则才进 `skills/`。
 
 ## 加载方式（本地优先）

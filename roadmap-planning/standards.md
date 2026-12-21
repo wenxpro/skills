@@ -1,6 +1,23 @@
 # 演进规划规范（个人/团队风格标准）
 
-本文件包含两个 profile。按项目文档结构选择，不要混用：`docs/00-README.md` + 00~05、07 用 Game profile；PRD + 设计文档（可选包级 `DESIGN.md`）用 Software profile。
+本文件包含三个 profile。按项目文档档位/结构选择，不要混用：少量主题文档（Brief：README / DESIGN / MVP 等）用 Brief profile；`docs/00-README.md` + 00~05、07 用 Game profile；PRD + 设计文档（可选包级 `DESIGN.md`）用 Software profile。
+
+## Brief profile
+
+适用于 `docs-core` 的 Brief 轻量模式（默认档）；不强制独立规划文档、M/W 两层映射或里程碑门。
+
+### 输入与来源
+
+- 目标/当前规则/决策：README / DESIGN（或项目自有设计文档）
+- 当前进度与验证项：README / MVP 的验证命令、预期结果与待办
+- 待决问题：DESIGN 的待定项或最近提交/会话交接记录
+
+### 分期与输出
+
+- 用轻量分期即可，例如「当前 / 下一步 / 以后」或按需的 MVP/V1/V2；不强制 `M0/M1/M2`、`M/W` 映射表或 `AC-*` 编号
+- 输出：下一步列表（每项附验证方式）、明确不做/以后再做的项、待决问题
+- 落点：目标/范围/决策回写 DESIGN；当前验证项与下一步回写 README/MVP；不在 Brief 项目新开规划文档
+- 需要多人/跨团队/跨版本承诺（命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界）时，再切到 game/software profile 的完整规划结构
 
 ## Software profile
 

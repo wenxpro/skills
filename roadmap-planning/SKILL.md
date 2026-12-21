@@ -1,6 +1,6 @@
 ---
 name: roadmap-planning
-description: 跨版本演进规划：设计结论按依赖链归入 MVP/V1/V2 或 M0/M1/M2，含 M/W 两层映射，定优先级与落点。适用于「接下来做什么」「X 排哪一期」；不适用于当前 Spec/验收（game-docs）、执行（execution-loop）、跟踪（implementation-track）。
+description: 跨版本演进规划：Brief 可轻量分期，其余按依赖链归入 MVP/V1/V2 或 M0/M1/M2，含 M/W 两层映射，定优先级与落点。适用于「接下来做什么」「X 排哪一期」；不适用于当前 Spec/验收（game-docs）、执行（execution-loop）、跟踪（implementation-track）。
 ---
 
 # 演进规划
@@ -15,11 +15,12 @@ description: 跨版本演进规划：设计结论按依赖链归入 MVP/V1/V2 �
 
 | 文档结构 | profile | 读 `standards.md` 的 |
 |---|---|---|
+| 少量主题文档（Brief：README / DESIGN / MVP 等） | **brief** | 「Brief profile」 |
 | `docs/00-README.md` + 00~05、07 | **game** | 「Game profile」 |
 | PRD + 设计文档（可选包级 `DESIGN.md`） | **software** | 「Software profile」 |
 | 不确定 | — | 先问用户，不要猜 |
 
-本 skill 只读设计结论，不重写 Spec / Acceptance。
+本 skill 只读设计结论，不重写 Spec / Acceptance。Brief 模式不强制 M/W 两层映射与里程碑门，按项目实际需要列阶段与下一步即可。
 
 ## 何时使用
 
@@ -28,11 +29,13 @@ description: 跨版本演进规划：设计结论按依赖链归入 MVP/V1/V2 �
 - 里程碑拆解（验证清单按阶段归组）
 - 观察条目的「落点」汇总成计划
 
-不适用：当前里程碑内的 Spec / 验收（用 `game-docs`）、单个任务实现中的验收与偏差记录（用 `implementation-track`）、文档集审核（用 `docs-audit`）。
+不适用：当前里程碑内的 Spec / 验收（game：`game-docs`；software：`software-docs`；Brief：`docs-core` 或领域 docs）、单个任务实现中的验收与偏差记录（用 `implementation-track`）、文档集审核（用 `docs-audit`）。
 
-## 里程碑与工作包两层
+## 里程碑与工作包两层（System 模式）
 
-规划里同时存在 `M`（里程碑/验收门）和 `W`（工作包/依赖顺序），它们是两层，不是两套并行计划：
+Brief 模式不要求 M/W 映射与里程碑门，按「当前 / 下一步 / 以后」列下一步即可。
+
+System 模式规划里同时存在 `M`（里程碑/验收门）和 `W`（工作包/依赖顺序），它们是两层，不是两套并行计划：
 
 - **M 回答“什么算完成”**：以验收项为出口，不以“W 看起来都做完了”为出口。
 - **W 回答“先做什么”**：按依赖链排序，一个 W 只挂一个主 M。
@@ -64,7 +67,7 @@ description: 跨版本演进规划：设计结论按依赖链归入 MVP/V1/V2 �
 3. 验证清单（各设计文档末尾，验收标准的来源）
 4. 观察/结论里已写明的「落点」（如「可进 V1 的权限钩子示例集」）
 5. 开放问题与预测（标注验证状态 = 预测的项，规划时保持标注）
-6. 功能/包优先级（`High / Medium / Low`）与验收优先级（P0/P1，语义见 `docs-core`）
+6. 功能/包优先级（`High / Medium / Low`）与验收优先级（P0/P1，System 按需使用，语义见 `docs-core`）
 
 ## 第三步：归位与排序
 
@@ -82,18 +85,19 @@ description: 跨版本演进规划：设计结论按依赖链归入 MVP/V1/V2 �
 
 ## 第五步：输出规划结论
 
-1. **M/W 映射表**：M、主要 W、出口条件
-2. **分期表**：阶段、范围、验收项（编号）、状态
+1. **M/W 映射表（System）**：M、主要 W、出口条件
+2. **分期表**：阶段、范围、验收项（System 用编号，Brief 用验证目标）、状态
 3. **下一步**：当前阶段的具体下一项（按依赖链），附理由
 4. **待决问题**：排不进当前分期或需要设计讨论的项
+5. **Brief 轻量输出**：下一步列表（每项附验证方式）、明确不做/以后再做的项、待决问题；不写 M/W 映射与 `AC-*` 编号
 
-输出先给用户确认，再写入文档。写完后回读一遍，确认与既有编号（验收项、决策编号）不冲突。
+输出先给用户确认，再写入文档。写完后回读一遍，确认与既有编号（验收项、决策编号，如有）不冲突。
 
 ## 交接
 
 - 设计输入：`design-stage`；交付结果与证据：`feedback-stage`
-- 输入：`game-docs` 的 `01 / 02 / 03 / 05 / 06`，或软件 profile 的 PRD / DESIGN.md / 验证清单
-- 输出：分期表、下一步、待决问题；**不改** `02` 的行为规则，也**不改** `03` 的验收判定
+- 输入：`game-docs` 的 `01 / 02 / 03 / 05 / 06`，或软件 profile 的 PRD / DESIGN.md / 验证清单，或 Brief 的 README / DESIGN / MVP 当前结论
+- 输出：分期表/下一步、待决问题；**不改**行为规则与验收判定（System 对应 `02` / `03`）
 - 执行交给 `execution-loop` 连续推进；验收状态由 `implementation-track` 记录
 - 跨项目接口登记与依赖矩阵：`cross-project-integration`
 

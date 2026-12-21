@@ -23,12 +23,12 @@ description: 游戏项目文档：默认 Brief 轻量（一页 Run Brief + 当�
 
 1. **默认 Brief，先短后长**：循环没被验证前，Run Brief 保持一页；需要实现和验收时，才补当前里程碑的可判定规则与最小验证。只有命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界，才进入完整文档体系，不提前铺开模板、验收矩阵或试玩档案。
 2. **只写当前里程碑**：当前循环未验证前，不提前写更长的单局模式、Boss、多角色。
-3. **每条 P0 规则都有验收用例**：无法测试就不是规则。
+3. **每条 P0 规则都有验证方式**：System 模式映射到验收用例；Brief 可用测试、试玩观察或可执行检查；无法验证就不是规则。
 4. **按风险评审**：需要正式评审时用 `review` skill 的 `profiles/game.md`；单人原型可用测试与试玩结论代替正式评审档案，System 模式再留评审记录。设计模式对照 `references/design-patterns.md`。
 5. **不复制其他项目的内容**：模板只给结构，内容必须项目自己填。
-6. **写进目标项目的 `docs/`**，不写进 skill 目录。
+6. **写进目标项目的文档位置**（System 默认 `docs/`；Brief 可用项目根的主题文档），不写进 skill 目录。
 7. **多屏幕/入口先画体验架构。** 涉及首页、配置、暂停、结算、设置、试炼等产品表面时，先用 `experience-architecture` 写一页 Experience Map；游戏内容仍由本 skill 负责。
-8. **验证设计先于验收。** 模型假设、失败判据、反事实与证据层级用 `game-validation-design`；游戏机制测试分层、testbed/fixture、场景矩阵用校验 `game-validation-design`（`game-validation-design/references/gameplay-testing.md`）；游戏战斗模型用 `game-combat-model`；平衡用 `game-systems-balance`；关卡/遭遇用 `level-encounter-design`；AI 用 `game-ai-design`；验收矩阵只写可执行判定。
+8. **验证设计先于验收。** 模型假设、失败判据、反事实与证据层级用 `game-validation-design`；游戏机制测试分层、testbed/fixture、场景矩阵用 `game-validation-design`（`game-validation-design/references/gameplay-testing.md`）；游戏战斗模型用 `game-combat-model`；平衡用 `game-systems-balance`；关卡/遭遇用 `level-encounter-design`；AI 用 `game-ai-design`；验收矩阵只写可执行判定。
 
 ## 文档结构
 
@@ -38,7 +38,7 @@ description: 游戏项目文档：默认 Brief 轻量（一页 Run Brief + 当�
 
 ## 脚本（可选）
 
-`scripts/` 提供脚手架与检查（Windows PowerShell）：
+`scripts/` 提供脚手架与检查（Windows PowerShell）；仅 System 模式或已在维护编号 `docs/` 的项目使用，默认 Brief 不运行这些脚本、不建 00~07 骨架：
 
 - `new-project-docs.ps1` — 复制模板并替换占位符
 - `check-docs.ps1` — 检查必需文件、编号、链接、占位符

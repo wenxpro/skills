@@ -1,6 +1,8 @@
 # Scripts
 
 > Windows PowerShell 5.1+。非 Windows 可手动复制 `references/templates/`，或使用 PowerShell 7。
+>
+> 默认 Brief 模式不需要运行这些脚本；仅在 System 模式或维护编号 `docs/` 时使用。
 
 ## 1. `new-project-docs.ps1`
 

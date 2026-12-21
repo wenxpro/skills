@@ -1,6 +1,24 @@
 # 实现跟踪规范（个人/团队风格标准）
 
-本文件包含两个 profile。按项目文档结构选择，不要混用：`docs/00-README.md` + 00~05、07 用 Game profile；PRD + 设计文档（可选包级 `DESIGN.md`）用 Software profile。
+本文件包含三个 profile。按项目文档档位/结构选择，不要混用：少量主题文档（Brief：README / DESIGN / MVP 等）用 Brief profile；`docs/00-README.md` + 00~05、07 用 Game profile；PRD + 设计文档（可选包级 `DESIGN.md`）用 Software profile。
+
+## Brief profile
+
+适用于 `docs-core` 的 Brief 轻量模式（默认档），不强制验收矩阵与独立跟踪文档。
+
+### 验收位置
+
+- 验收依据与状态：README / MVP 的验证命令、预期结果与进度条目
+- 证据：测试输出、CI、运行记录与提交消息；不要求 `AC-*` 编号
+- 汇报：用任务/验证目标替代验收编号，写清「做了什么、怎么验证、还剩什么」
+
+### 状态标记
+
+语义见 `docs-core`：◻ 未开始 / 🔄 进行中 / ✅ 通过 / ❌ 失败（附原因）。可写在 MVP/README 验证项旁，没有承载位置时只在汇报/提交中记录。
+
+### 偏差记录格式
+
+结论性偏差直接回写 DESIGN/README 对应规则（带日期/版本锚点）；过程性偏差放汇报或提交，不新建偏差表。命中 `docs-core` 的 System 升级边界时，再切到 game/software profile。
 
 ## Software profile
 

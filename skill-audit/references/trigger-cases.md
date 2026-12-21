@@ -47,6 +47,8 @@
 | 「接下来做什么？V1 和 V2 怎么拆」 | roadmap-planning | execution-loop、implementation-track |
 | 「做到 M1 验收全过再汇报，别每步问我」 | execution-loop | roadmap-planning、delivery-stage、session-handoff |
 | 「验收项做到哪了？偏差怎么记」 | implementation-track | execution-loop、roadmap-planning |
+| 「Brief 项目进度和偏差怎么记」 | implementation-track（Brief：README/MVP 验证项 + 汇报/提交） | game-docs、docs-audit |
+| 「Brief 项目下一步怎么排，要写 M/W 映射表吗」 | roadmap-planning（Brief profile，轻量分期） | game-docs、implementation-track |
 | 「评审一下这个方案，能不能过」 | review | docs-audit、code-review、experience-architecture |
 | 「审一下这次改动有没有坑」 | code-review | review、docs-audit |
 | 「合并前该跑哪些验证」 | code-review | execution-loop |
@@ -69,6 +71,12 @@
 | 输入 | 期望触发 | 不应触发 |
 |---|---|---|
 | 「给新游戏建一套设计文档」 | game-docs | docs-core、docs-audit、experience-architecture、human-writing |
+| 「新游戏立项要不要直接建 00~07 全套文档」 | docs-core（判档）+ game-docs（默认 Brief，先 Run Brief + 当前里程碑） | docs-audit、software-docs、narrative-docs |
+| 「个人小工具只需要 README 和测试，要建 PRD/ADR/evidence 吗」 | docs-core（判 Brief，不建全套） | game-docs、docs-audit |
+| 「对外接口 + 数据迁移 + 多团队交付，文档怎么铺」 | docs-core（升 System）+ software-docs | game-docs、narrative-docs、human-writing |
+| 「Brief 项目里做一次高风险不可逆改动，要补什么文档」 | docs-core（局部升档，只补对应槽位） | software-docs、game-docs |
+| 「短篇只有一页 Story Brief，需要建 World Bible/场景卡全套吗」 | docs-core（判 Brief）+ narrative-docs（Brief） | software-docs、game-docs、docs-audit |
+| 「3 篇 Brief 文档之间有没有矛盾或过时」 | docs-audit（轻量抽查） | review、code-review |
 | 「什么内容该写进哪篇文档」 | docs-core | game-docs、experience-architecture |
 | 「产品有哪些屏幕、怎么导航、状态归谁管」 | experience-architecture | game-docs、docs-core |
 | 「新增试炼场/设置/结算页，壳层要不要改」 | experience-architecture | game-docs、responsibility-design |
