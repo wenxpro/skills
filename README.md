@@ -45,47 +45,24 @@
 - 文档槽位、单一事实源、状态语义、验收编号与优先级见 `docs-core`；仓库术语见 `skill-audit/references/terminology.md`；提交与推送见 `git-commit`。
 - 纠错落点：反复出现的错误按 `recurrence-guard` 分流——换机器仍成立的项目要求进项目 README/脚本/CI，本机设备/网络事实进工作区 `.notes/<topic>/`，只有跨机器通用的规则才进 `skills/`。
 
-## 安装
+## 加载方式（本地优先）
 
-复制到 `~/.agents/skills/`（全局）或 `<project>/.agents/skills/`（项目级）。
+不要把技能复制到全局 `~/.agents/skills/`。本仓库是唯一事实源，优先由工作目录本地加载，避免全局旧副本覆盖或分叉。
 
-**最小（游戏）**
+在需要使用技能的工作目录的 `opencode.json` 中指向本仓库（相对路径按当前工作目录解析，也可写绝对路径）：
 
-```sh
-mkdir -p ~/.agents/skills
-cp -r docs-core game-docs ~/.agents/skills/
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["/path/to/skills"]
+}
 ```
 
-**最小（软件）**
-
-```sh
-mkdir -p ~/.agents/skills
-cp -r docs-core software-docs ~/.agents/skills/
-```
-
-**最小（叙事）**
-
-```sh
-mkdir -p ~/.agents/skills
-cp -r docs-core narrative-docs review ~/.agents/skills/
-```
-
-**项目级**
-
-```sh
-mkdir -p <project>/.agents/skills
-cp -r docs-core game-docs <project>/.agents/skills/
-```
-
-**常用**
-
-```sh
-cp -r design-stage delivery-stage feedback-stage session-handoff worktree-workflow cross-project-integration execution-loop responsibility-design experience-architecture code-review software-docs narrative-docs backend-design ui-baseline ~/.agents/skills/
-```
-
-> 所有 skill 都通过 `description` 自动判断是否加载；需要时可用 `@skill-id` 显式指定。
-> `game-docs` / `narrative-docs` / `software-docs` 依赖 `docs-core`。`narrative-docs` 的评审角色在 `review/profiles/narrative.md`。`backend-design` 与 `ui-baseline` 的输出落到 `software-docs` 定义的槽位，但可独立使用。
-> 更新时覆盖目录；卸载时删除目录。`game-docs` 脚本为 PowerShell；非 Windows 可手动复制 `references/templates/` 或使用 PowerShell 7。
+- 单项目也可使用 `<project>/.opencode/skills/`（或兼容的 `.agents/skills/`）；显式 `skills` 配置与项目目录优先于全局来源。
+- 同 ID 技能本地优先；如果其他机器或历史配置里还留有 `~/.agents/skills/` 旧副本，应删除，直接更新本仓库即可。
+- 所有技能都通过 `description` 自动判断是否加载；需要时可用 `@skill-id` 显式指定。
+- `game-docs` / `narrative-docs` / `software-docs` 依赖 `docs-core`。`narrative-docs` 的评审角色在 `review/profiles/narrative.md`。`backend-design` 与 `ui-baseline` 的输出落到 `software-docs` 定义的槽位，但可独立使用。
+- `game-docs` 脚本为 PowerShell；非 Windows 可手动复制 `references/templates/` 或使用 PowerShell 7。
 
 ## 维护与合并检查
 
