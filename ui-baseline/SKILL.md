@@ -43,7 +43,7 @@ description: 前端/UI 设计基线：语义 token、组件状态、屏幕规格
 
 ## 工作顺序
 
-1. **选平台**：iOS → `references/ios.md`；Web → `references/web.md`。
+1. **选平台**：iOS → `references/ios.md`；Web → `references/web.md`；桌面壳（Tauri/Electron）→ `references/desktop.md`（窗口标题栏一体化与红绿灯避让）。
 2. **定 token**：颜色、字体层级、间距、圆角、网格、动效。
 3. **定组件**：清单、变体、状态、无障碍标签、预览。
 4. **定屏幕**：布局、主动作、返回、空/加载/错误、键盘/安全区。
