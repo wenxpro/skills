@@ -29,14 +29,17 @@ macOS 桌面应用（Tauri / Electron 等壳）默认用一体化标题栏：系
 
 ## 业内惯例数值
 
-红绿灯下移对齐同行控件是通行做法，数值集中在很窄的范围（OpenCode 桌面源码
-`shell/view/chrome.rs` 的 `mac_titlebar`）：
+红绿灯下移对齐同行控件是通行做法，数值集中在很窄的范围。OpenCode 桌面源码
+（`shell/view/chrome.rs` 的 `mac_titlebar`）与 DeepSeek Harness 的 Electron
+主进程（`hiddenInset` + `trafficLightPosition: {x: 16, y: 18}`，侧栏顶部
+52px 条同时作拖拽区）是两个独立实现的同一套约定：
 
 | 场景 | 顶栏带高 | 红绿灯位置 (x, y) |
 |---|---|---|
-| 顶部标签行 | 36pt | (14, 约 15) |
-| 侧栏头行 | 48pt | (20, 25) |
-| 设置窗 | 42pt | (14, 14) |
+| 顶部标签行（OpenCode） | 36pt | (14, 约 15) |
+| 侧栏头行（OpenCode） | 48pt | (20, 25) |
+| 设置窗（OpenCode） | 42pt | (14, 14) |
+| 侧栏顶条（DeepSeek Harness） | 52px | (16, 18) |
 
 即 x 多在 14~20，y 随同行控件行走。Tauri 顶栏较低（约 40~50pt）时取 x=16、
 y 按同行中心折算（常见 14~25）即可，不要停在系统默认位置（贴着原生标题栏）。
