@@ -85,7 +85,7 @@ git -C <repo> worktree add -b <type>/<slug> <path> <base>
 - 不在同一分支上开两个写会话；需要协作时用子分支 + 集成分支。
 - 频繁同步集成分支，保持短分支。
 - 只读会话可以共享主工作区，但不要改文件、不要切分支。
-- 端口、数据库、外部服务、缓存不一定随 worktree 隔离；需要时单独分配。
+- 端口、数据库、外部服务、缓存不一定随 worktree 隔离；需要时单独分配。外置构建目录（如仓库外的 Rust `target`）创建时登记归属：与主仓共享、还是本 worktree 专属，写进任务记录（映射见 `rust-conventions`「target 目录政策」）。
 
 ## 合并
 
@@ -140,7 +140,7 @@ ps -o pid,ppid,lstart,command -p <pid>   # 起始时间与父进程
 
 1. 先停写入方：只有只读句柄时直接删即可；报错或目录重建时，关闭打开该目录的编辑器窗口/工作区，或 `kill <pid>`（语言服务器被 kill 后编辑器会按需重启）。
 2. 再删目录：`git worktree remove <worktree-path>`；确认无未提交改动后才可加 `--force`。
-3. 复核：`lsof +D <worktree-path>` 无输出、`ls <worktree-path>` 不存在、`git worktree list` 无残留。
+3. 复核：`lsof +D <worktree-path>` 无输出、`ls <worktree-path>` 不存在、`git worktree list` 无残留；本 worktree 若有专属外置构建目录（登记时已记），一并确认其路径也不存在。
 4. 只剩失效记录时才 `git worktree prune`。
 
 **预防**：
@@ -153,6 +153,7 @@ ps -o pid,ppid,lstart,command -p <pid>   # 起始时间与父进程
 ## 清理
 
 - 合并后删除 worktree 和已合并分支；用 harness 工具或 `git worktree remove`，再 `git branch -d`。
+- 同步处置外置构建目录：专属的（如按 slug 命名的独立 `target`）随 worktree 一并删除；与主仓共享的保留不动。判据：`git worktree list` 已无该条目，但外置 build 根目录下还留着同 slug 的目录，就是孤儿，应删（删前确认没有构建进程在用它）。只删源码 worktree、留下这类目录，几十个任务能堆出几十 G。
 - 删除报 `Directory not empty` 或目录自动恢复：先按「目录删不掉：进程占用」定位持有进程，不要反复删除。
 - 未提交、未合并的 worktree 不自动删。
 - 删除有未提交改动的 worktree 必须先问用户；不要默认 `--force`。

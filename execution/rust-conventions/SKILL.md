@@ -46,7 +46,10 @@ Rust 生态的工程基线：哪些是官方标准（RFC、edition、SemVer）�
 - target 目录政策：
   - 默认仓库内 `target/` 即可；多 worktree、多项目、频繁重 clone 时外置到仓库外、按项目分子目录，配置放本机（不入项目文件），路径记 `.notes/`。
   - 禁止多个项目共用同一个 target 目录：构建文件锁会把并行构建串行化，一个项目 `cargo clean` 清掉全部缓存。
+  - 同一项目的多个 worktree 默认共享同一个 target 目录（「按项目分目录」的本意）；并行构建被锁串行化是已知代价，靠排队构建或包装缓存命中缓解，不得为了避锁给每个 worktree 单开一份长久的 target——每份都要全量落盘一套产物，包装缓存命中也省不了这份磁盘（实测一个项目开 30 个 worktree 专属目录堆了 74G 孤儿）。
+  - 例外：确需隔离并行构建时可以临时分开，但创建时必须把「worktree/slug → target 路径」登记在 `.notes/` 或任务记录，worktree 删除时同步删除该专属目录；共享的 target 不随单个 worktree 删除。worktree 的删除动作见 `worktree-workflow`「清理」。
   - 交叉编译按三元组天然隔离（`target/<triple>/`），不必再为单个架构单开目录，除非要隔离磁盘。
+  - 体积回收：单个 target 内只增不减——features/profile/目标平台/rustflags 每变一次就多一套新指纹的中间产物，旧的 Cargo 默认不回收（无内置 `gc` 时用 `cargo clean` 或 `cargo-gc` 类工具按过期指纹清理）。重型 GUI 依赖的单个 target 涨到几十 G 不罕见，定期巡检体积（如超过 10G 或占盘份额异常增长时介入），清理前确认没有在跑的构建。
 - 跨项目/跨机复用已编译产物：社区方案是编译器包装缓存（sccache 类）。命中条件是 rustc 版本、平台、依赖版本、features、flags 全一致；它与增量编译不可兼得，内循环保增量、CI 与多机用包装缓存。registry 缓存（CARGO_HOME）只存源码下载，与已编译产物缓存是两回事，不要混淆。具体后端与路径是团队/机器配置，进 `.notes/`，本 skill 只定原则。
 - build.rs 纪律：保持轻量，写 `cargo:rerun-if-changed`；重型代码生成拆成独立小 crate，改生成器不动业务包重编范围。
 - feature 收敛：默认 features 保守，重型可选依赖不进 `default`；警惕 workspace 内 feature 合并放大整包编译面。
