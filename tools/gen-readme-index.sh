@@ -71,7 +71,7 @@ trap 'rm -f "$section" "$expected"' EXIT
   cat <<'HEADER'
 # Skill 索引
 
-> 本文件由 `scripts/gen-readme-index.sh` 从各 SKILL.md 的 `description` 首句生成，勿手改。分类由顶层分组目录决定（分组顺序与显示名在脚本内维护）；新增 skill 放进对应分组后运行 `bash scripts/gen-readme-index.sh` 重新生成，CI 会校验同步。README 只做任务导航。
+> 本文件由 `tools/gen-readme-index.sh` 从各 SKILL.md 的 `description` 首句生成，勿手改。分类由顶层分组目录决定（分组顺序与显示名在脚本内维护）；新增 skill 放进对应分组后运行 `bash tools/gen-readme-index.sh` 重新生成，CI 会校验同步。README 只做任务导航。
 
 HEADER
   printf '%s\n' "$BEGIN_MARK"
@@ -80,9 +80,9 @@ HEADER
 } > "$expected"
 
 if [ "${1:-}" = --check ]; then
-  [ -f "$INDEX" ] || fail "$INDEX 不存在，运行 bash scripts/gen-readme-index.sh 重新生成"
+  [ -f "$INDEX" ] || fail "$INDEX 不存在，运行 bash tools/gen-readme-index.sh 重新生成"
   if ! diff -q "$INDEX" "$expected" >/dev/null; then
-    fail "$INDEX 与 frontmatter 不同步，运行 bash scripts/gen-readme-index.sh 重新生成"
+    fail "$INDEX 与 frontmatter 不同步，运行 bash tools/gen-readme-index.sh 重新生成"
   fi
   echo "skill index in sync"
 else

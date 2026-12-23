@@ -55,7 +55,7 @@
 5. **选改造方式**：模式合并、伞形、runbook、profile、改名、抽模板。
 6. **迁移引用**：README、其他 skill 的交接表、trigger-cases、安装列表。
 7. **保留边界**：合并后的 skill 必须写清“何时不用”和与相邻 skill 的分工。
-8. **验证**：跑 `scripts/check-skills.sh`；改过 description 的跑 trigger-cases；检查相对链接。
+8. **验证**：跑 `tools/check-skills.sh`；改过 description 的跑 trigger-cases；检查相对链接。
 9. **删除旧目录或保留一次迁移说明**：不要长期保留两个可触发入口。
 10. **同步安装副本**：本机 `~/.agents/skills` 或项目级目录。
 

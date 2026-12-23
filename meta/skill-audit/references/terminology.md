@@ -31,7 +31,7 @@ grep -rnE '契约|门禁|阻断' --include='*.md' --exclude-dir=.git .
 1. 先判断是不是在引用旧词/历史原文；是则保留并标注。
 2. 不是则按上表替换；同一概念只保留一种说法。
 3. `基线` 只在阈值/平衡语境替换为「基准值」；重构/性能基线不强制。
-4. 替换后跑 `scripts/check-skills.sh`，零命中才算完成。
+4. 替换后跑 `tools/check-skills.sh`，零命中才算完成。
 
 ## 与 docs-audit 的分工
 

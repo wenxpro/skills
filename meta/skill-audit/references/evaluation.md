@@ -35,7 +35,7 @@
 
 | 层级 | 做法 | 能回答 | 成本 |
 |---|---|---|---|
-| L1 结构 | `scripts/check-skills.sh` + 本 skill 的结构/分层审计 | 写得对不对 | 低 |
+| L1 结构 | `tools/check-skills.sh` + 本 skill 的结构/分层审计 | 写得对不对 | 低 |
 | L2 触发回归 | `references/trigger-cases.md` + skill 调用记录 | 该不该加载 | 中 |
 | L3 消融 | with / without skill 对比 | 加载后是否更好 | 中高 |
 | L4 盲评 | 随机顺序 + 盲评 rubric | 质量是否提升 | 高 |

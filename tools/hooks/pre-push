@@ -6,4 +6,4 @@ repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
 echo "[skills-check] running pre-push gate..."
-bash scripts/check-skills.sh
+bash tools/check-skills.sh
