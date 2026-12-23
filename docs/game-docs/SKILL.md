@@ -21,7 +21,7 @@ description: 游戏项目文档：默认 Brief 轻量（一页 Run Brief + 当�
 
 ## 核心规则
 
-1. **默认 Brief，先短后长**：循环没被验证前，Run Brief 保持一页；需要实现和验收时，才补当前里程碑的可判定规则与最小验证。命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界后，才进入 System 文档体系；System 槽位与编号按 `docs-core/standards.md` 的 Game 表。
+1. **默认 Brief，先短后长**：循环没被验证前，Run Brief 保持一页；需要实现和验收时，才补当前里程碑的可判定规则与最小验证。命中 `docs-core` 文档模式（`references/doc-mode.md`） 的升级边界后，才进入 System 文档体系；System 槽位与编号按 `docs-core/standards.md` 的 Game 表。
 2. **只写当前里程碑**：当前循环未验证前，不提前写更长的单局模式、Boss、多角色。
 3. **每条 P0 规则都有验证方式**：System 模式映射到验收用例；Brief 可用测试、试玩观察或可执行检查；无法验证就不是规则。
 4. **按风险评审**：需要正式评审时用 `review` skill 的 `references/profiles/game.md`；单人原型可用测试与试玩结论代替正式评审档案，System 模式再留评审记录。

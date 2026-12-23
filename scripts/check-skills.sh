@@ -14,22 +14,23 @@ cd "$(dirname "$0")/.."
 fail=0
 err() { echo "FAIL: $*"; fail=1; }
 
-# 1. 每个 skill 目录：SKILL.md 存在、name 匹配目录、description ≤ 512 字符、SKILL.md ≤ 220 行
-for d in */; do
-  d=${d%/}
-  case "$d" in
-    .github|.git|scripts) continue ;;
-  esac
-  [ -f "$d/SKILL.md" ] || { err "$d: missing SKILL.md"; continue; }
-  name=$(sed -n 's/^name: //p' "$d/SKILL.md" | head -1)
-  [ "$name" = "$d" ] || err "$d: name '$name' does not match directory"
-  desc=$(sed -n 's/^description: //p' "$d/SKILL.md" | head -1)
+# 0. 布局：skill 必须恰好位于 <group>/<skill-id>/SKILL.md
+stray_skills=$(find . -name SKILL.md -not -path './.git/*' | awk -F/ 'NF != 4')
+[ -z "$stray_skills" ] || err "SKILL.md 必须位于 <group>/<skill-id>/SKILL.md: $stray_skills"
+
+# 1. 每个 skill：SKILL.md 存在、name 匹配叶子目录名、description ≤ 512 字符、SKILL.md ≤ 220 行
+while IFS= read -r f; do
+  d=${f%/SKILL.md}
+  dir_name=${d##*/}
+  name=$(sed -n 's/^name: //p' "$f" | head -1)
+  [ "$name" = "$dir_name" ] || err "$d: name '$name' does not match directory '$dir_name'"
+  desc=$(sed -n 's/^description: //p' "$f" | head -1)
   [ -n "$desc" ] || err "$d: missing description"
   len=${#desc}
   [ "$len" -le 512 ] || err "$d: description too long ($len > 512)"
-  lines=$(awk 'END { print NR }' "$d/SKILL.md")
+  lines=$(awk 'END { print NR }' "$f")
   [ "$lines" -le 220 ] || err "$d: SKILL.md too long ($lines > 220 lines)"
-done
+done < <(find . -mindepth 3 -maxdepth 3 -name SKILL.md -not -path './.git/*' | sort)
 
 readme_lines=$(awk 'END { print NR }' README.md)
 [ "$readme_lines" -le 160 ] || err "README.md too long ($readme_lines > 160 lines)"
@@ -39,7 +40,7 @@ while IFS= read -r line; do
   [ -n "$line" ] && err "absolute path: $line"
 done < <(grep -rn -E '~/|/Volumes/|/Users/' --include='SKILL.md' . 2>/dev/null | grep -v -E '示例|example|扫描种子|模式')
 
-# 3. 相对 markdown 链接可解析（仅 SKILL.md 与 README）
+# 3. 相对 markdown 链接可解析（README/SKILLS 与所有 SKILL.md/standards.md）
 check_links() {
   local file=$1 dir target
   dir=$(dirname "$file")
@@ -54,9 +55,12 @@ check_links() {
   done < <(grep -oE '\]\([^)#]+\)' "$file" | sed -E 's/^\]\(//; s/\)$//')
 }
 
-for f in README.md SKILLS.md */SKILL.md */standards.md; do
+for f in README.md SKILLS.md; do
   [ -f "$f" ] && check_links "$f"
 done
+while IFS= read -r f; do
+  check_links "$f"
+done < <(find . \( -name SKILL.md -o -name standards.md \) -not -path './.git/*' | sort)
 
 # 4. 废弃术语扫描（词表见 skill-audit/references/terminology.md）
 # 允许术语表自身、明确标注的迁移说明/历史原文；其他命中一律失败。
@@ -78,7 +82,7 @@ while IFS= read -r f; do
   base=$(basename "$f")
   grep -rFq --include='*.md' --exclude-dir=.git --exclude="$base" -e "$base" . 2>/dev/null \
     || err "unreferenced doc: $f (basename '$base' not mentioned by any other .md)"
-done < <(find . -mindepth 3 -name '*.md' -not -path './.git/*' | sort)
+done < <(find . -mindepth 4 -name '*.md' -not -path './.git/*' | sort)
 
 if [ "$fail" -ne 0 ]; then
   echo "skills check failed"

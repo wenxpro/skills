@@ -31,7 +31,7 @@ description: 软件项目文档：默认 Brief 轻量（1~4 份主题文档 + �
 ## 核心规则
 
 1. **一个事实一个槽位。** 行为在规则，验收在验收，证据在证据；其他文档只引用。
-2. **默认 Brief，先短后长。** 默认只保留 1~4 份主题文档（如 README / DESIGN / MVP / FORMAT）并设硬预算；只有命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的升级边界，才展开完整槽位与模板，不写空模板。
+2. **默认 Brief，先短后长。** 默认只保留 1~4 份主题文档（如 README / DESIGN / MVP / FORMAT）并设硬预算；只有命中 `docs-core` 文档模式（`references/doc-mode.md`） 的升级边界，才展开完整槽位与模板，不写空模板。
 3. **规则可判定。** 每条规则写成可观察行为；System 模式每条 P0 规则映射到至少一个 `AC-*`，Brief 模式映射到验证命令或测试判据。
 4. **验收有证据。** System 模式每条 `AC-*` 指定证据类型；Brief 用测试输出、运行记录或 CI；没有证据只能标「待补证据」，不能算通过。
 5. **写进目标项目。** 文档写到目标项目的文档位置（System 默认 `docs/`；Brief 按现有结构放根目录或 `docs/`），不写进 skill 目录；模板只提供结构。
@@ -60,7 +60,7 @@ description: 软件项目文档：默认 Brief 轻量（1~4 份主题文档 + �
 | 证据 | `docs/09-reviews/` | 设计评审、代码审查、上线评审记录 |
 | 证据 | `docs/10-evidence/` | 测试报告、基准、威胁模型确认、迁移演练、截图 |
 
-先按 [docs-core 文档模式](../docs-core/references/doc-mode.md) 选档：
+先按 `docs-core` 文档模式（`references/doc-mode.md`） 选档：
 
 - **Brief（默认）**：单机小工具、个人项目、探索期只保留 1~4 份主题文档与项目自定硬预算；不建空槽位、独立评审/证据目录。
 - **System**：命中承诺/协作/不可逆/举证边界后按上表展开，并按需裁剪：

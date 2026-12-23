@@ -21,7 +21,7 @@ description: 设计阶段 playbook：选择调研/代码/文档/验收输入，�
 2. 约束、决策人与时间盒
 3. 需要的输入已列，不凭记忆设计
 4. 评审方式与参与角色已定
-5. 文档档位：默认 Brief（少量主题文档 + 硬预算）；仅命中 [docs-core 文档模式](../docs-core/references/doc-mode.md) 的边界时才按 System 文档体系推进
+5. 文档档位：默认 Brief（少量主题文档 + 硬预算）；仅命中 `docs-core` 文档模式（`references/doc-mode.md`） 的边界时才按 System 文档体系推进
 
 不适用：代码实现 → `delivery-stage`；代码审查 → `code-review`；验收状态 → `implementation-track`；单点方法问答 → 对应专业 skill。
 
