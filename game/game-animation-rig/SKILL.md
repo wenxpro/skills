@@ -39,7 +39,7 @@ description: 3D 角色/骨骼/动画管线：资产坐标与 scale、重定向�
 7. **武器与移动。** 武器原点、轴向、长度、握把偏移写进资产规则；骨架缩放/roll 不可信时骨骼只提供位置，几何朝向由代码定义；长武器检查低位穿地；步幅按实际速度与 clip 自然速度缩放；没有 strafe/turn clip 的近似方案必须标注，并在停止/攻击/格挡时回中性。
 8. **证据分层。** 静态 contact sheet 只证明剪影/朝向；侧视/定格证明腿部与武器；固定步长断言证明接触时序；录屏/试玩证明连续观感；每个修复留修复前后证据，写清证明了什么、没证明什么。
 
-> 本机资产检查表、失败模式目录、程序化低模代理方案与完整反模式见工作区 `.notes/game/game-animation-rig/`。
+> 资产规则、失败模式与程序化代理参考见 `references/asset-contract.md`、`references/failure-modes.md`、`references/procedural-proxy.md`；本机检查清单与完整反模式见工作区 `.notes/game/game-animation-rig/`。
 
 ## 交接
 
