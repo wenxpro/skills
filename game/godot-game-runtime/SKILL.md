@@ -39,7 +39,7 @@ description: Godot 4.x 运行时与工程集成：项目配置、InputMap、Anim
 7. **持久化与导入。** 用户设置放 `user://`，读取先填默认再覆盖，缺文件/缺键不崩，保存失败可见；测试用独立配置；`.uid`、`.import`、缓存由引擎生成不手改；资源缺失显式报错或 fallback；不写本机绝对路径。
 8. **截图与失败。** 截图用窗口模式并固定状态/分辨率、等待渲染帧，记录实际尺寸；截图是证据不是规则；缺场景、节点、总线、clip、输入动作时给可定位错误；fallback 写进文档，失败保留输出不覆盖旧证据。
 
-> 本机运行时检查表、完整反模式与失败排查顺序见工作区 `.notes/game/godot-game-runtime/`。
+> 运行时检查参考见 `references/runtime-checklist.md`；完整反模式、失败排查顺序与输出约定见工作区 `.notes/game/godot-game-runtime/`。
 
 ## 交接
 

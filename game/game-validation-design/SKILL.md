@@ -46,7 +46,7 @@ description: 游戏机制验证设计与机制测试：模型假设、变量/控
 12. **试玩解释。** 从观察到的动作、玩家预期与玩家实际看到的结果重建决策；「太慢 / 太难 / 没反应」要列竞争解释并找第一个分歧帧；保留失败尝试的完整输入，改动后重放原输入再测相邻变体；区分盲玩、回访玩家与作者已知路线。
 13. **可感知对照。** 对照要在正常游玩速度下比较明显策略、相反做法与对提示的反应；差异只在日志或内部状态里、玩家感知不到不算成立；三种做法表现一样就改规则，不靠加表现掩盖。
 
-> 本机详细测试层/fixture/场景矩阵、证据矩阵、性能预算、验证模板、审计清单与完整反模式见工作区 `.notes/game/game-validation-design/`。
+> 方法参考见 `references/game-mechanics.md`、`references/gameplay-testing.md`、`references/visual-evidence.md`、`references/performance-budget.md`；验证模板、审计清单与完整反模式见工作区 `.notes/game/game-validation-design/`。
 
 ## 交接
 

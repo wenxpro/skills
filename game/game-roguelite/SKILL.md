@@ -37,7 +37,7 @@ description: Roguelite 单局与构筑：单局节奏、奖励/升级、构筑�
 7. **随机与公平。** 种子、权重、保底、重随、ban/pick 规则明确；难度档改压力，不偷偷改规则；记录每局种子、构筑、结果，便于复现。
 8. **证据看行为。** 种子化跑批的胜率/时长/构筑分布、构筑矩阵、内容覆盖与真人试玩；静态截图不能证明单局节奏。
 
-> 本机单局结构、构筑与内容池详解、模板、实操检查清单与完整反模式见工作区 `.notes/game/game-roguelite/`。
+> 单局结构与构筑/内容池参考见 `references/run-structure.md`、`references/build-and-pool.md`；模板、实操检查清单与完整反模式见工作区 `.notes/game/game-roguelite/`。
 
 ## 交接
 
