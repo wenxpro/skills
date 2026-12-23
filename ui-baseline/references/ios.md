@@ -48,7 +48,30 @@
 - 动画时长与曲线服从系统；不做循环装饰动画。
 - 不在主流程加插屏、倒计时、抖动等压力型动效。
 
-## 7. 检查表
+## 7. 标准控件与反馈
+
+- 2–5 个互斥选项用 Segmented Control；长列表选择用 Picker / 菜单；搜索用 Search Field；不要为同类选择或输入在页面里另造一套外观。
+- 控件外观只由共享组件与语义 token 决定；页面样式只负责布局，不把控件外观挂在某个父容器选择器下（否则离开该页面就退回裸原生样式）。
+- 下拉、搜索框等输入控件与所在面板保持同一圆角、高度、边框与背景；系统原生外观要统一覆盖（appearance、清除按钮、focus 态）。
+- 一屏一个主按钮；破坏性操作（删除 / 移除）用 destructive 样式并可撤销或确认；卡片内动作放在卡片动作区，不漂在卡片外。
+- 空 / 加载 / 错误态都有明确界面与下一步；输入失败保留用户输入。
+- 横屏竖屏、分屏与小屏到 iPad 宽度都验证；表单、列表、面板内容可滚动，按钮不被键盘遮挡。
+
+## 8. 官方依据与设计资源（Apple）
+
+判断以 Apple 官方现行文档为准；HIG 随系统版本更新，本文件不锁定系统版本号，落地时按当时 HIG 与当前 iOS / iPadOS UI Kit 核对尺寸、圆角与状态。
+
+- HIG 总入口：https://developer.apple.com/design/human-interface-guidelines/
+- 平台取向：https://developer.apple.com/design/human-interface-guidelines/designing-for-ios 、https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados
+- 基础：Layout / Color / Dark Mode / Typography / Materials / Motion（HIG 同路径章节）
+- 控件：Buttons / Segmented controls / Sheets / Search fields / Text fields / Pickers / Lists and tables
+- 模式：Settings / Feedback / Loading / Writing / Playing audio
+- 更新：https://developer.apple.com/design/whats-new/
+- 设计资源：https://developer.apple.com/design/resources/ （UIKit 的 Figma / Sketch 模板、图标模板）、https://developer.apple.com/sf-symbols/ 、https://developer.apple.com/icon-composer/
+- 实现参考：https://developer.apple.com/documentation/uikit 、https://developer.apple.com/documentation/swiftui 、https://developer.apple.com/videos/design/
+- 发布与优秀设计参照：https://developer.apple.com/app-store/review/guidelines/ 、https://developer.apple.com/design/awards/
+
+## 9. 检查表
 
 - [ ] 安全区与 Home Indicator 处理正确
 - [ ] 所有可点击元素 ≥44×44pt
@@ -58,3 +81,6 @@
 - [ ] Reduce Motion 下无必要动画
 - [ ] 系统导航/Sheet/权限弹窗符合 HIG
 - [ ] 13 mini / 标准 / Pro Max 宽度不裁切
+- [ ] 标准控件（Segmented / Picker / Search Field / Sheet）未被自绘裸样式替代，同类控件只有一套外观
+- [ ] 主操作唯一；破坏性操作可撤销或确认；空 / 加载 / 错误态齐全
+- [ ] 横竖屏与分屏 / iPad 宽度无裁切，键盘不遮挡主操作
