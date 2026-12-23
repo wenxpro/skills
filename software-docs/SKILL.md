@@ -95,7 +95,7 @@ description: 软件项目文档：默认 Brief 轻量（1~4 份主题文档 + �
 3. **接口与数据**：按需写 `03-INTERFACE.md` 和 `04-DATA.md`；先定所有权，再定字段。
 4. **安全与运行**：按需写 `05-SECURITY.md` 和 `06-RUNBOOK.md`；高风险项先做威胁模型。
 5. **验收**：写 `07-ACCEPTANCE.md`（或 `00-README` 声明的 PRD 验收章节），按 `docs-core/references/acceptance-taxonomy.md` 分类并指定证据。
-6. **评审**：用 `review` 的 `profiles/software.md`；高风险追加安全/数据/SRE 角色。
+6. **评审**：用 `review` 的 `references/profiles/software.md`；高风险追加安全/数据/SRE 角色。
 7. **交付**：交 `delivery-stage`；状态由 `implementation-track` 更新；证据回填 `10-evidence/`。
 
 ## 验收与证据

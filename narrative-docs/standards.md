@@ -14,7 +14,7 @@
 评审流程不在本 skill 内重复，使用 `review` skill：
 
 - 流程：`review/references/workflow.md`
-- 叙事角色：`review/profiles/narrative.md`
+- 叙事角色：`review/references/profiles/narrative.md`
 - 模板：`review/templates/review.md`
 
 有效结论：通过 / 有条件通过 / 否决。每个角色必须给出理由与否决权；未通过的条件要有 owner 与截止时间。
@@ -62,7 +62,7 @@
 ## 相关 skill
 
 - `docs-core`：槽位定义与编号映射
-- `review`：通用评审流程；叙事使用 `profiles/narrative.md`
+- `review`：通用评审流程；叙事使用 `references/profiles/narrative.md`
 - `game-docs`：玩法、关卡、数值、平衡与游戏验收
 - `software-docs`：软件项目文档；不用于剧本作品
 - `experience-architecture`：产品表面与导航，不用于故事结构

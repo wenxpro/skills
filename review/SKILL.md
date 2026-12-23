@@ -13,7 +13,7 @@ It does **not** invent decisions. It forces the right questions and makes the ou
 
 - 里程碑评审：Spec + Acceptance 完成，准备进入实现或下一阶段
 - 方案评审：架构、数据、接口、上线方案
-- 体验架构评审：屏幕、导航、状态所有权、暂停/结算/重试流程（用 `profiles/experience.md`）
+- 体验架构评审：屏幕、导航、状态所有权、暂停/结算/重试流程（用 `references/profiles/experience.md`）
 - 文档评审：文档体系、规范、ADR 提案
 - 有争议的方向，需要多视角压力测试
 
@@ -43,7 +43,7 @@ It does **not** invent decisions. It forces the right questions and makes the ou
 | User intent | Read |
 |---|---|
 | 跑一次完整评审 | `references/workflow.md` |
-| 选择角色与否决规则 | `profiles/<profile>.md` |
+| 选择角色与否决规则 | `references/profiles/<profile>.md` |
 | 写评审记录 | `templates/review.md` |
 | 维护 active / archive 索引 | `templates/review-index.md` |
 | 检查评审记录完整性 | `scripts/check-review.ps1` |
@@ -77,8 +77,8 @@ It does **not** invent decisions. It forces the right questions and makes the ou
 | Skill | 关系 |
 |---|---|
 | `design-stage` / `delivery-stage` / `feedback-stage` | 阶段 playbook；评审是设计出口，结论转交付/反馈 |
-| `game-docs` | 游戏文档体系；评审时使用 `profiles/game.md` |
-| `experience-architecture` | 产品表面、导航、状态所有权；评审时使用 `profiles/experience.md` |
+| `game-docs` | 游戏文档体系；评审时使用 `references/profiles/game.md` |
+| `experience-architecture` | 产品表面、导航、状态所有权；评审时使用 `references/profiles/experience.md` |
 | `code-review` | 代码审查与合并前检查；本 skill 不审代码实现 |
 | `docs-audit` | 评审前可选的文档集审核 |
 | `roadmap-planning` | 评审通过后排期 |

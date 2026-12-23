@@ -37,11 +37,11 @@ description: 长剧本/叙事项目文档：默认 Brief 轻量（Story Brief + 
 
 ## 行为策略
 
-本 skill 为参考型：不主动打断、不主动切换任务、不主动建议停止或提交。只有在初始化项目文档或信息不足时，按 [workflow.md](workflow.md) 向用户提问；用户明确拒绝后不重复提示。
+本 skill 为参考型：不主动打断、不主动切换任务、不主动建议停止或提交。只有在初始化项目文档或信息不足时，按 [workflow.md](references/workflow.md) 向用户提问；用户明确拒绝后不重复提示。
 
 ## 文档结构
 
-System 模式的编号与槽位映射见 [docs-core/standards.md](../docs-core/standards.md) 的 Narrative 表；默认 Brief 不强制以下编号，可用 Story Brief、当前结构/场景表等少量主题文档。模板在 `references/templates/`，流程见 [workflow.md](workflow.md)。
+System 模式的编号与槽位映射见 [docs-core/standards.md](../docs-core/standards.md) 的 Narrative 表；默认 Brief 不强制以下编号，可用 Story Brief、当前结构/场景表等少量主题文档。模板在 `references/templates/`，流程见 [workflow.md](references/workflow.md)。
 
 | 编号 | 文件 | 槽位 | 作用 |
 |---|---|---|---|
@@ -69,7 +69,7 @@ System 模式的编号与槽位映射见 [docs-core/standards.md](../docs-core/s
 
 ## 评审
 
-正式评审用 `review` 的 `profiles/narrative.md`（角色至少包括：目标读者、故事编辑、连续性编辑、台词/语气编辑、制作/QA（如适用）、作者/决策人）。Brief 的单人/早期试读可按 `workflow.md` 做轻量试读，不强制评审档案。
+正式评审用 `review` 的 `references/profiles/narrative.md`（角色至少包括：目标读者、故事编辑、连续性编辑、台词/语气编辑、制作/QA（如适用）、作者/决策人）。Brief 的单人/早期试读可按 `references/workflow.md` 做轻量试读，不强制评审档案。
 
 ## 完成检查
 

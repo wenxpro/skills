@@ -85,7 +85,7 @@ description: 产品体验架构：用一页 Experience Map 定义屏幕、导航
 | `game-docs` | 游戏内容、规则与验收；本 skill 定产品表面与流程 |
 | `docs-core` | 文档槽位与单一事实源；Experience Map 作为入口/决策/验收附件 |
 | `responsibility-design` | 代码模块与依赖；本 skill 定产品级状态所有权 |
-| `review` | 体验架构评审；使用 `profiles/experience.md` |
+| `review` | 体验架构评审；使用 `references/profiles/experience.md` |
 | `execution-loop` | 按触发门拆实现包，不跳过壳层 |
 | `implementation-track` | 屏幕/流程验收状态与偏差 |
 | `docs-audit` | 文档漂移与交叉引用检查 |

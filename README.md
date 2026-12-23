@@ -66,7 +66,7 @@
 - 单项目也可使用 `<project>/.opencode/skills/`（或兼容的 `.agents/skills/`）；显式 `skills` 配置与项目目录优先于全局来源。
 - 同 ID 技能本地优先；如果其他机器或历史配置里还留有 `~/.agents/skills/` 旧副本，应删除，直接更新本仓库即可。
 - 所有技能都通过 `description` 自动判断是否加载；需要时可用 `@skill-id` 显式指定。
-- `game-docs` / `narrative-docs` / `software-docs` 依赖 `docs-core`。`narrative-docs` 的评审角色在 `review/profiles/narrative.md`。`backend-design` 与 `ui-baseline` 的输出落到 `software-docs` 定义的槽位，但可独立使用。
+- `game-docs` / `narrative-docs` / `software-docs` 依赖 `docs-core`。`narrative-docs` 的评审角色在 `review/references/profiles/narrative.md`。`backend-design` 与 `ui-baseline` 的输出落到 `software-docs` 定义的槽位，但可独立使用。
 - `game-docs` 脚本为 PowerShell；非 Windows 可手动复制 `references/templates/` 或使用 PowerShell 7。
 
 ## 维护与合并检查
