@@ -164,6 +164,10 @@
 | 「新服务的边界/接口/数据/安全/可靠性怎么设计」 | backend-design | responsibility-design、software-docs |
 | 「多个服务怎么定接口版本和幂等」 | backend-design | cross-project-integration（跨仓库登记时再加） |
 | 「前端 UI 规范、组件状态、平台规范、无障碍」 | ui-baseline | experience-architecture、code-review |
+| 「左上角按钮和红绿灯不协调，帮我调一下」 | ui-baseline（`references/desktop.md`） | delivery-stage、code-review |
+| 「侧栏开关按键放哪、状态怎么区分」 | ui-baseline | experience-architecture、responsibility-design |
+| 「顶栏和侧栏布局怎么排，窗口缩放/收起时怎么办」 | ui-baseline | experience-architecture、docs-core |
+| 「只调 CSS 高度/间距算不算 UI 基线改动」 | ui-baseline（先区分数值微调与结构改动） | execution-loop、delivery-stage |
 | 「验收怎么分类、证据要到什么程度」 | docs-core（`references/acceptance-taxonomy.md`） | implementation-track、software-docs |
 | 「验收项用什么编号，M1 这类门号还算验收吗」 | docs-core（验收编号与聚合视图） | implementation-track、roadmap-planning |
 | 「软件文档按层切还是按主题切」 | software-docs（规则文档的切分轴） | docs-core、design-stage |
