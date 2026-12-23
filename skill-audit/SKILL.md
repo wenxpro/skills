@@ -71,6 +71,8 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 - `standards.md` 可整体替换：通用流程不依赖其具体条款
 - 无本机绝对路径；示例用 `<target>`、`<project>`
 
+写法层面（上下文指针、常驻负荷、信息层级、完成判据、裁剪）按 [references/agent-doc-writing.md](references/agent-doc-writing.md) 自检；它只管写法，抽象分层仍按第二步。
+
 改过 `description` 后，按 `references/trigger-cases.md` 跑触发回归。
 
 ## 第二步：抽象分层扫描（核心）

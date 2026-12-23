@@ -33,6 +33,7 @@
 - 预热后采样，区分冷启动
 - 多场景：战斗/UI/加载/最坏情况
 - 保存原始数据，不只截图
+- 测出来的数字先按 `verification-gates/references/measurement-report.md` 体检（limiter、调优、错误计数、重复、是否量到工作本身）
 
 ## 4. 回归
 

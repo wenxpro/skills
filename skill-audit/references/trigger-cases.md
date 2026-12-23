@@ -205,6 +205,25 @@
 | 未跑检查直接合并 skills main | 视为漏检查；补跑并报告，不默认通过 |
 | 连续多轮无新证据 | 停止循环，升级为阻塞或换策略 |
 
+## 测试、调试与验证能力
+
+| 输入 | 期望触发 | 不应触发 |
+|---|---|---|
+| 「先写测试再改代码，红绿循环」 | tdd | diagnosing-bugs、code-review |
+| 「测试路径很贵/只能手测，还要先写测试吗」 | tdd（跳过新测试，改用最近可行检查） | code-review、game-validation-design |
+| 「这个 bug 修了三次还没好，先干什么」 | diagnosing-bugs | tdd、execution-loop、recurrence-guard |
+| 「偶发竞态/性能回退，怎么定位」 | diagnosing-bugs | game-validation-design、verification-gates |
+| 「报告加速 30% 前要查什么」 | verification-gates（`references/measurement-report.md`）+ code-review | diagnosing-bugs |
+| 「这个 diff 合了可能在哪炸」 | code-review（`references/blast-radius.md`） | review、docs-audit |
+| 「给项目生成 verify-<app> 和功能地图」 | verification-harness | game-validation-design、godot-game-runtime |
+| 「功能地图过期了，定期维护」 | verification-harness | code-review、docs-audit |
+| 「TS 里能不能用 as / 可选字段堆状态」 | typescript-conventions | ui-baseline、backend-design |
+| 「写 TS 的类型守卫/边界解析/穷尽检查」 | typescript-conventions | code-review、rust-conventions |
+| 「方向还没定，逐轮问我把设计收敛」 | design-stage（`references/grilling.md`） | tdd、execution-loop |
+| 「用一次性原型验证这个交互/状态模型」 | design-stage（`references/prototype.md`） | ui-baseline、game-docs |
+| 「重构前先钉住现有行为」 | responsibility-design（`references/refactor-playbook.md`） | code-review、tdd（写测试方法时再加） |
+| 「这个重复错误怎么让 agent 再也犯不了」 | recurrence-guard | implementation-track、skill-audit |
+
 ## 使用方式
 
 1. 新会话逐条输入，记录实际加载的 skill。

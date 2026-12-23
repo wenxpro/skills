@@ -198,3 +198,5 @@ description: 可度量门槛的设计与审计：把「看起来对」变成「�
 | 实验要观察什么、证据够不够 | `game-validation-design` |
 | 验收项现在是哪个状态 | `implementation-track` |
 | 同一错误反复出现、要把纠正落到检查或规则 | `recurrence-guard` |
+| 报告实测的性能/评测数字前 | `references/measurement-report.md`（配合 `code-review`） |
+| 为项目生成/维护驱动真实应用的验证 skill | `verification-harness` |

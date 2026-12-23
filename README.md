@@ -9,6 +9,9 @@
 | 我要… | 直接用 |
 |---|---|
 | 写代码 / 改项目 | `delivery-stage` → `execution-loop`（隔离写任务用 `worktree-workflow`） |
+| 写测试 / 查不清根因的 bug | `tdd` / `diagnosing-bugs` |
+| 给项目造/维护真实应用验证能力 | `verification-harness` |
+| 写 TypeScript / TSX | `typescript-conventions` |
 | 处理密钥 / 凭据 | `secret-handling` |
 | 定设计 / 技术方案 / 边界 | `design-stage` |
 | 做游戏玩法 | `game-docs` + 对应的 `game-*` 设计 skill |
@@ -29,6 +32,11 @@
 | `docs-core/references/doc-mode.md` | 文档模式 Brief/System 判据与升降档 |
 | `docs-core/references/acceptance-taxonomy.md` | 验收类别与证据阶梯 |
 | `design-stage/references/decision-locks.md` | 不可逆决定与 kill criteria |
+| `design-stage/references/grilling.md` | 方向未定时的设计拷问协议（设计树/逐轮/推荐答案） |
+| `design-stage/references/prototype.md` | 用丢弃原型回答设计问题 |
+| `code-review/references/blast-radius.md` | 合并前查改动外溢与证明安全事实 |
+| `verification-gates/references/measurement-report.md` | 性能/测量数字报告前体检 |
+| `skill-audit/references/agent-doc-writing.md` | 给 agent 写文档：指针、负荷、层级与裁剪 |
 | `game-validation-design/references/gameplay-testing.md` | 测试层、fixture、场景矩阵 |
 | `game-validation-design/references/visual-evidence.md` | 截图矩阵与前后对比 |
 | `game-validation-design/references/performance-budget.md` | 性能预算与测量 |
