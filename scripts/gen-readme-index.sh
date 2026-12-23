@@ -24,8 +24,8 @@ INDEX=SKILLS.md
 mapping() {
   cat <<'EOF'
 阶段流程 design-stage delivery-stage feedback-stage
-执行与提交 execution-loop worktree-workflow git-commit secret-handling rust-conventions
-审查与验证 code-review docs-audit review
+执行与提交 execution-loop worktree-workflow git-commit secret-handling rust-conventions typescript-conventions tdd
+审查与验证 code-review docs-audit review diagnosing-bugs verification-harness
 文档体系 docs-core software-docs game-docs narrative-docs
 设计方法 backend-design responsibility-design experience-architecture ui-baseline roadmap-planning
 游戏设计 game-combat-model game-systems-balance level-encounter-design game-ai-design game-stealth game-choice-consequence game-roguelite game-feel game-validation-design

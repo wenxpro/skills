@@ -9,6 +9,7 @@ description: 设计阶段 playbook：选择调研/代码/文档/验收输入，�
 
 > 图设计按风险选最小图集，详见 `references/diagram-playbook.md`；填写模板见 `templates/design-diagrams.md`。决策锁、Pre-mortem 与 Kill Criteria 见 `references/decision-locks.md`。
 > 阶段顺序与交接见 [references/design-runbook.md](references/design-runbook.md)。
+> 方向/范围/取舍未收敛时，先按 [references/grilling.md](references/grilling.md) 做拷问（设计树 + 逐轮 frontier + 推荐答案）；讨论阶段不改文档/代码。
 
 ## 入口
 
@@ -81,6 +82,7 @@ description: 设计阶段 playbook：选择调研/代码/文档/验收输入，�
 - **按选项列改动成本**：讨论 redesign/变更时，每个方案写清必须改什么、便宜还是昂贵、依赖什么，再给建议；没有选项对比不直接抛方向让用户选。
 - **只要讨论就只给结论**：用户只要求讨论/建议时，输出调研与书面总结，不改文档和代码；需要改时等确认后再落。
 - **候选项先有具体设计**：方向选择前先给并列的具体方案（标注选项与取舍），不要只让用户在口头方向或优先级排序之间选。
+- **没法定的事先做丢弃原型**：按 [references/prototype.md](references/prototype.md) 用一次性原型回答逻辑或界面问题，拿观察结果决策，不把原型当产品代码。
 - **界面方案引用 `ui-baseline`**：可视化预览、平台官方规范与保留已认可元素等规则以 `ui-baseline` 为准，本 skill 不重复维护。
 
 ## 设计检查

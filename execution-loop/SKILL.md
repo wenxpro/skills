@@ -138,6 +138,7 @@ description: 连续执行闭环：一次确认目标/DoD/约束，之后连续�
 - 目标/分期：`roadmap-planning`
 - 验收状态/偏差：`implementation-track`
 - 规则文档与 Spec：`docs-core` / `game-docs`
+- 测试先行：`tdd`；原因不明的困难 bug 诊断：`diagnosing-bugs`
 - 架构边界：`responsibility-design`
 - 代码审查 / 合并前检查：`code-review`
 - 提交：`git-commit`
