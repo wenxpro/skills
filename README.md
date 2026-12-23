@@ -28,7 +28,7 @@
 ```text
 skills/
 ├─ README.md / SKILLS.md
-├─ scripts/                 # 仓库工具：结构检查、索引生成、hooks
+├─ tools/                   # 仓库工具：结构检查、索引生成、hooks
 └─ <group>/<skill-id>/
    ├─ SKILL.md              # 唯一入口
    ├─ standards.md          # 可选：可替换的个人/团队偏好
@@ -88,19 +88,19 @@ skills/
 ## 维护与合并检查
 
 - 新增/修改 skill 先过 `skill-audit`：通用规则放 `SKILL.md`，偏好放引用文件，项目细节标示例；新增规则须来自真实失败案例，优先脚本化、合并或替换旧条目，不默认追加。
-- 叶子目录名 = skill ID；`SKILL.md` 的 `name` 与叶子目录名一致；`description` 写清适用/不适用。预算由 `scripts/check-skills.sh` 检查：`SKILL.md` ≤ 220 行、`description` ≤ 512 字符、`README.md` ≤ 160 行、引用文件须被其他文档按文件名提及。
+- 叶子目录名 = skill ID；`SKILL.md` 的 `name` 与叶子目录名一致；`description` 写清适用/不适用。预算由 `tools/check-skills.sh` 检查：`SKILL.md` ≤ 220 行、`description` ≤ 512 字符、`README.md` ≤ 160 行、引用文件须被其他文档按文件名提及。
 - skill 根目录只放 `SKILL.md` 与可选的 `standards.md`，其余文件放 `references/`、`templates/` 或 `scripts/`；引用文件用相对路径，不写本机绝对路径；跨 skill 只写 skill ID，不写跨 skill 相对链接；仓库术语见 `meta/skill-audit/references/terminology.md`，废弃词零命中。
 - 高风险/触发重叠改动按 `meta/skill-audit/references/evaluation.md` 做最小行为评估（触发回归 + 消融），报告用 `meta/skill-audit/templates/eval-report.md`。
-- 新增/改名 skill 或改 `description` 后：把 skill 放进对应分组目录，运行 `bash scripts/gen-readme-index.sh` 重建 [SKILLS.md](SKILLS.md)；新增分组时在 `scripts/gen-readme-index.sh` 的 `GROUP_ORDER` 与 `group_label` 登记；`SKILLS.md` 勿手改。
+- 新增/改名 skill 或改 `description` 后：把 skill 放进对应分组目录，运行 `bash tools/gen-readme-index.sh` 重建 [SKILLS.md](SKILLS.md)；新增分组时在 `tools/gen-readme-index.sh` 的 `GROUP_ORDER` 与 `group_label` 登记；`SKILLS.md` 勿手改。
 - 每季度做一次裁剪：按实际触发/引用证据合并或删除未用规则与引用文件；一次性审计/评估报告不进活跃引用。审计产出以「脚本化 / 合并 / 删除 / 明确豁免」收尾。
 
 合并 `main` 前必须同时通过：
 
-- **机械检查**：CI（`.github/workflows/skills-check.yml`）或本地 pre-push 跑 `bash scripts/check-skills.sh`
+- **机械检查**：CI（`.github/workflows/skills-check.yml`）或本地 pre-push 跑 `bash tools/check-skills.sh`
 - **语义审计**：`skill-audit`（抽象分层、触发边界、主动行为、职责重叠）
 
 本地安装 pre-push：
 
 ```sh
-bash scripts/install-git-hooks.sh
+bash tools/install-git-hooks.sh
 ```

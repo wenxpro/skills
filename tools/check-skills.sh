@@ -72,9 +72,9 @@ done < <(
     | grep -v -E '旧词|原词|迁移|替代|不要写|反例'
 )
 
-# 5. SKILLS.md 索引与 frontmatter 同步（生成器见 scripts/gen-readme-index.sh）
-bash scripts/gen-readme-index.sh --check >/dev/null 2>&1 \
-  || err "SKILLS.md skill index stale: run bash scripts/gen-readme-index.sh"
+# 5. SKILLS.md 索引与 frontmatter 同步（生成器见 tools/gen-readme-index.sh）
+bash tools/gen-readme-index.sh --check >/dev/null 2>&1 \
+  || err "SKILLS.md skill index stale: run bash tools/gen-readme-index.sh"
 
 # 6. 引用文件可发现：skill 下除 SKILL.md / standards.md 外的 .md 必须被其他 .md 按文件名提及；
 #    一次性审计快照与未引用草稿留在活跃目录只会制造噪音。

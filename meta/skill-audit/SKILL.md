@@ -23,7 +23,7 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 
 分工：
 
-1. **CI / pre-push 硬检查**：`.github/workflows/skills-check.yml` 和本地 `scripts/hooks/pre-push` 负责跑 `scripts/check-skills.sh`；机械检查不可绕过。
+1. **CI / pre-push 硬检查**：`.github/workflows/skills-check.yml` 和本地 `tools/hooks/pre-push` 负责跑 `tools/check-skills.sh`；机械检查不可绕过。
 2. **语义审计**：本 skill 负责抽象分层、触发边界、主动行为、职责重叠；不重复维护机械检查规则。
 3. **默认流程**：确认 CI / pre-push 已通过（本地无 hook 时手动跑一次脚本）→ 做语义审计 → 输出「必须改 / 建议改 / 核对无误」→ 未通过不合并。
 4. **行为评估**：涉及 description、触发边界、职责重叠或核心规则时，按 `references/evaluation.md` 跑最小评估；只有结构证据时，只能声明“未评估有效性”。
@@ -66,7 +66,7 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 逐个 skill 检查：
 
 - 叶子目录名 = frontmatter `name`（小写字母数字、单连字符）；skill 位于 `<group>/<skill-id>/`
-- `description` 写清触发场景与「不适用」，长度 ≤512（与 `scripts/check-skills.sh` 一致）
+- `description` 写清触发场景与「不适用」，长度 ≤512（与 `tools/check-skills.sh` 一致）
 - 引用的文件都存在（`standards.md`、`references/...`、`templates/...`、`scripts/...`）
 - `standards.md` 可整体替换：通用流程不依赖其具体条款
 - 无本机绝对路径；示例用 `<target>`、`<project>`
@@ -108,7 +108,7 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 2. **全库扫描**：`SKILL.md`、`standards.md`、`README.md`、`templates/` 都要扫，不只改入口文件。
 3. **允许引用旧词**：术语表的「不要写」列、明确标注的迁移说明、历史原文可以保留；其他命中一律替换。
 4. **同一概念只用一种说法**：不要在同一段混用规范词和旧词。
-5. **跑检查**：替换后跑 `scripts/check-skills.sh`；它包含废弃词扫描，零命中才算完成。
+5. **跑检查**：替换后跑 `tools/check-skills.sh`；它包含废弃词扫描，零命中才算完成。
 
 ## 第四步：交叉引用与职责边界
 
@@ -164,10 +164,10 @@ description: Skills 仓库审核：抽象分层、结构、触发边界、主动
 - 示例写「文档：09 / 03」——`09` 不在本仓库 00~07 编号体系内，示例自身不自洽
 - 验证门写「涉及密度/渲染/生成」——领域词未标注示例
 - 检查项写「模式/难度相关数值」——领域概念混入通用审核清单
-- 统一术语后只改 `SKILL.md`，README/模板仍留旧词——按 `references/terminology.md` 全库扫描，并跑 `scripts/check-skills.sh`
+- 统一术语后只改 `SKILL.md`，README/模板仍留旧词——按 `references/terminology.md` 全库扫描，并跑 `tools/check-skills.sh`
 - 只写「何时使用」，不写「何时主动提示、最多几次、用户拒绝后怎么办」——按 `references/behavior-policy.md` 补策略
 - 参考型 skill 频繁打断用户，或主动型 skill 在信息不足时直接建议切换——先声明主动/被动，再写触发与降级
-- 未跑 `skill-audit` / `scripts/check-skills.sh` 就直接合并 skills `main`——视为漏门
+- 未跑 `skill-audit` / `tools/check-skills.sh` 就直接合并 skills `main`——视为漏门
 - 只跑结构检查就宣称 skill 有效——按 `references/evaluation.md` 补触发回归/消融；没有行为证据只能写“未评估”
 - 只用正例、没有 holdout/对照，或用写 skill 的同一模型自评——按评估层级补 negative/conflict 与盲评
 

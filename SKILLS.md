@@ -1,6 +1,6 @@
 # Skill 索引
 
-> 本文件由 `scripts/gen-readme-index.sh` 从各 SKILL.md 的 `description` 首句生成，勿手改。分类由顶层分组目录决定（分组顺序与显示名在脚本内维护）；新增 skill 放进对应分组后运行 `bash scripts/gen-readme-index.sh` 重新生成，CI 会校验同步。README 只做任务导航。
+> 本文件由 `tools/gen-readme-index.sh` 从各 SKILL.md 的 `description` 首句生成，勿手改。分类由顶层分组目录决定（分组顺序与显示名在脚本内维护）；新增 skill 放进对应分组后运行 `bash tools/gen-readme-index.sh` 重新生成，CI 会校验同步。README 只做任务导航。
 
 <!-- BEGIN GENERATED: skill-index -->
 ### 阶段流程
