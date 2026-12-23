@@ -224,6 +224,18 @@
 | 「重构前先钉住现有行为」 | responsibility-design（`references/refactor-playbook.md`） | code-review、tdd（写测试方法时再加） |
 | 「这个重复错误怎么让 agent 再也犯不了」 | recurrence-guard | implementation-track、skill-audit |
 
+## 陌生领域与审题
+
+| 输入 | 期望触发 | 不应触发 |
+|---|---|---|
+| 「这个领域我不熟，先帮我看这个问题问对了没」 | expert-reframe | topic-research、review、design-stage |
+| 「帮我把需求翻译成行业术语，再按领域常规流程做」 | expert-reframe | human-writing、design-stage |
+| 「调研一下这个领域有哪些主流方案」 | topic-research | expert-reframe |
+| 「问题已明确，帮我收敛设计和取舍」 | design-stage | expert-reframe |
+| 「评审一下我已经做好的方案」 | review | expert-reframe |
+| 「后端接口和数据模型怎么设计」 | backend-design | expert-reframe、design-stage |
+| 「帮我把这篇文案改自然」 | human-writing | expert-reframe |
+
 ## 使用方式
 
 1. 新会话逐条输入，记录实际加载的 skill。

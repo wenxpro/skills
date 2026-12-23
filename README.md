@@ -8,6 +8,7 @@
 |---|---|
 | 写代码 / 改项目 | `delivery-stage` → `execution-loop`（隔离写任务用 `worktree-workflow`） |
 | 写测试 / 查 bug | `tdd` / `diagnosing-bugs` |
+| 不熟悉领域，先判断问题问对没 | `expert-reframe` |
 | 定设计 / 技术方案 / 边界 | `design-stage` |
 | 写文档 | `docs-core` + `software-docs` / `game-docs` / `narrative-docs` |
 | 做游戏玩法 | `game-docs` + 对应的 `game-*` 设计 skill |
