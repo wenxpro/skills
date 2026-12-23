@@ -90,7 +90,7 @@ System 模式四段式记录：
 - 结果分类/回流用 `feedback-stage`；本 skill 只更新状态与偏差
 - 跨会话交接用 `session-handoff`；本 skill 提供状态与偏差作为事实源
 - 跨版本规划由 `roadmap-planning` 负责；本 skill 不排期
-- 偏差若改变设计结论，回到对应文档 skill（game：`game-docs/workflow.md` 的「变更与维护」；software/Brief：回写 DESIGN/README 对应规则）
+- 偏差若改变设计结论，回到对应文档 skill（game：`game-docs`，本机详细流程见 `.notes/game/game-docs/workflow.md` 的「变更与维护」；software/Brief：回写 DESIGN/README 对应规则）
 
 ## 边界
 

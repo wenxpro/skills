@@ -34,15 +34,10 @@
 | `design-stage/references/decision-locks.md` | 不可逆决定与 kill criteria |
 | `design-stage/references/grilling.md` | 方向未定时的设计拷问协议（设计树/逐轮/推荐答案） |
 | `design-stage/references/prototype.md` | 用丢弃原型回答设计问题 |
+| `game-docs/references/design-patterns.md` | 游戏跨项目设计模式（抽象参考） |
 | `code-review/references/blast-radius.md` | 合并前查改动外溢与证明安全事实 |
 | `verification-gates/references/measurement-report.md` | 性能/测量数字报告前体检 |
 | `skill-audit/references/agent-doc-writing.md` | 给 agent 写文档：指针、负荷、层级与裁剪 |
-| `game-validation-design/references/gameplay-testing.md` | 测试层、fixture、场景矩阵 |
-| `game-validation-design/references/visual-evidence.md` | 截图矩阵与前后对比 |
-| `game-validation-design/references/performance-budget.md` | 性能预算与测量 |
-| `game-animation-rig/references/procedural-proxy.md` | 程序化代理替代美术 |
-| `game-audio/references/audio-catalog.md` | 音频配置与候选库 |
-| `game-docs/references/design-patterns.md` | 游戏资源/随机/构筑模式 |
 | `git-commit/references/identity-fallback.md` | 提交身份缺失处理 |
 | `git-commit/references/windows-hygiene.md` | Windows 编码与行尾 |
 | `llm-integration/references/playtest-protocol.md` | LLM 试玩协议与回放 |
@@ -53,6 +48,7 @@
 - **不可逆操作**：force push、删分支/数据、部署、密钥操作必须先问。
 - 文档档位（默认 Brief）、槽位、单一事实源、状态语义、验收编号与优先级见 `docs-core`；仓库术语见 `skill-audit/references/terminology.md`；提交与推送见 `git-commit`。
 - 纠错落点：反复出现的错误按 `recurrence-guard` 分流——换机器仍成立的项目要求进项目 README/脚本/CI，本机设备/网络事实进工作区 `.notes/<topic>/`，只有跨机器通用的规则才进 `skills/`。
+- `game-*` 只保留抽象原则与边界；本机实操检查单、模板、脚本与失败模式见工作区 `.notes/game/`。
 
 ## 加载方式（本地优先）
 

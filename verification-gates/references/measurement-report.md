@@ -30,4 +30,4 @@
 
 - 判据/容差该定多严 → `verification-gates`；阈值失效后的记录 → `docs-core`
 - 合并前检查如何安排 → `code-review`
-- 游戏帧时间/FPS 预算表 → `game-validation-design/references/performance-budget.md`
+- 游戏帧时间/FPS 预算表 → 工作区 `.notes/game/game-validation-design/references/performance-budget.md`

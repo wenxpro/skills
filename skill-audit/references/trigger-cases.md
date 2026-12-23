@@ -107,14 +107,14 @@
 |---|---|---|
 | 「Godot headless 测试怎么搭 / 音频总线 / user:// 设置持久化」 | godot-game-runtime | game-animation-rig、game-feel、game-docs |
 | 「游戏总线怎么分 / 音乐循环 / 音量静音持久化」 | game-audio | godot-game-runtime、game-feel、ui-baseline |
-| 「音频配置/候选库/应用撤销/一致性」 | game-audio（`references/audio-catalog.md`） | game-feel、ui-baseline |
+| 「音频配置/候选库/应用撤销/一致性」 | game-audio（本机细化见 `.notes/game/game-audio/`） | game-feel、ui-baseline |
 | 「潜行怎么设计，敌人视野/警戒/追逃」 | game-stealth | game-ai-design、game-combat-model、level-encounter-design |
 | 「选择/后果/回访/结局怎么收」 | game-choice-consequence | narrative-docs、game-docs、level-encounter-design |
 | 「Roguelite 单局节奏/构筑/进化/卡池」 | game-roguelite | game-systems-balance、level-encounter-design、game-combat-model |
-| 「性能预算/测量/回归阈值」 | game-validation-design（`references/performance-budget.md`） | ui-baseline、game-docs |
+| 「性能预算/测量/回归阈值」 | game-validation-design（本机细化见 `.notes/game/game-validation-design/`） | ui-baseline、game-docs |
 | 「LLM 试玩协议/回放/多模型评估」 | llm-integration（`references/playtest-protocol.md`） | game-validation-design、game-docs |
-| 「多分辨率截图/前后对比/视觉证据矩阵怎么设计」 | game-validation-design（`references/visual-evidence.md`） | ui-baseline、game-docs |
-| 「程序化低模代理/护甲化/骨骼只提供位置」 | game-animation-rig（`references/procedural-proxy.md`） | game-combat-model、ui-baseline |
+| 「多分辨率截图/前后对比/视觉证据矩阵怎么设计」 | game-validation-design（本机细化见 `.notes/game/game-validation-design/`） | ui-baseline、game-docs |
+| 「程序化低模代理/护甲化/骨骼只提供位置」 | game-animation-rig（本机细化见 `.notes/game/game-animation-rig/`） | game-combat-model、ui-baseline |
 | 「Windows 下中文乱码/CRLF/并行 git index.lock」 | git-commit（`references/windows-hygiene.md`） | worktree-workflow、code-review |
 | 「3D 模型脚底浮空/反向剑/重定向变形怎么查」 | game-animation-rig | game-combat-model、game-feel、godot-game-runtime |
 | 「命中反馈/hitstop/震屏/闪白怎么做才不糊」 | game-feel | game-combat-model、game-animation-rig、ui-baseline |
@@ -123,10 +123,10 @@
 | 「验证阶段怎么设计，怎么算通过/失败」 | game-validation-design | game-docs、review |
 | 「现有验证计划只有成功截图，够不够」 | game-validation-design | docs-audit、game-docs |
 | 「怎么做反事实/消融验证」 | game-validation-design | code-review、feedback-stage |
-| 「移动/碰撞验证要不要引入敌人」 | game-validation-design（gameplay-testing） | game-combat-model、game-docs |
+| 「移动/碰撞验证要不要引入敌人」 | game-validation-design | game-combat-model、game-docs |
 | 「攻击验证要不要完整敌人 AI」 | game-validation-design + game-combat-model | game-docs、review |
-| 「怎么设计 testbed / 场景矩阵 / 假人」 | game-validation-design（gameplay-testing） | game-docs |
-| 「测试层级 L0–L4 和 fixture 怎么定」 | game-validation-design（gameplay-testing） | implementation-track、code-review |
+| 「怎么设计 testbed / 场景矩阵 / 假人」 | game-validation-design | game-docs |
+| 「测试层级 L0–L4 和 fixture 怎么定」 | game-validation-design | implementation-track、code-review |
 | 「战斗/兵种/攻击模型怎么设计，为什么都同频率」 | game-combat-model + game-validation-design | game-docs、ui-baseline |
 | 「攻击力/频率/克制/ TTK 怎么定」 | game-combat-model + game-systems-balance | game-validation-design（只做验证计划时再用）、code-review |
 | 「经济来源/消耗/成长/难度怎么定」 | game-systems-balance | game-validation-design（只做验证计划时再用）、game-combat-model、game-docs |

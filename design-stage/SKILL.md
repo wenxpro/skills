@@ -97,7 +97,7 @@ description: 设计阶段 playbook：选择调研/代码/文档/验收输入，�
 - 多条创建路径都有时序图或等价文字；跨上下文事件有发出者/监听者/顺序
 - 图与规则、验收、测试能互相对应；没有只画不用的图
 - 行为规则可判定，验收种子能转成验收项
-- 验证计划有模型假设、失败判据、反事实与证据层级（`game-validation-design`）；游戏机制测试有 L0–L4 分层、testbed/fixture 与场景矩阵（`game-validation-design` 的 `game-validation-design/references/gameplay-testing.md`）；战斗模型有角色差异与攻击时间轴（`game-combat-model`）
+- 验证计划有模型假设、失败判据、反事实与证据层级（`game-validation-design`）；游戏机制测试有 L0–L4 分层、testbed/fixture 与场景矩阵（`game-validation-design`）；战斗模型有角色差异与攻击时间轴（`game-combat-model`）
 - 平衡有目标区间/支配性检查（`game-systems-balance`）；地图/遭遇有对称性/路线/节奏判据（`level-encounter-design`）；AI 有公平性/反制/难度判据（`game-ai-design`）
 - 不可逆决定已标为单向门；有最小验证、回滚条件或评审结论
 - 已做 Pre-mortem；Kill Criteria 可观察、有 owner/时间盒
