@@ -74,6 +74,18 @@
 - **滚动**：滚动条跟随系统自动隐藏策略；长内容底部留白收尾，边缘不加装饰渐隐。
 - **模态分档**：非打断浮层（点外即走，如速记面板）/ 确认框（仅破坏性动作）/ 独立页（多步任务）；按「是否打断当前任务」选择，不混用。
 
+## 官方依据与设计资源（macOS）
+
+判断以 Apple 官方现行文档为准；HIG 随系统版本更新，本文件不锁定系统版本号，落地时按当时 HIG 核对控件尺寸、圆角与状态。
+
+- HIG 总入口：https://developer.apple.com/design/human-interface-guidelines/
+- 平台取向：https://developer.apple.com/design/human-interface-guidelines/designing-for-macos
+- 基础：Layout / Color / Dark Mode / Typography / Materials / Motion / Accessibility（HIG 同路径章节）
+- 控件与模式：Menu bar / Toolbars / Windows / Menus / Pop-up buttons / Text fields / Search fields / Settings / Feedback / Loading
+- 更新：https://developer.apple.com/design/whats-new/
+- 设计资源：https://developer.apple.com/design/resources/ 、https://developer.apple.com/sf-symbols/ 、https://developer.apple.com/icon-composer/
+- 实现与视频：https://developer.apple.com/documentation/appkit 、https://developer.apple.com/documentation/swiftui 、https://developer.apple.com/videos/design/
+
 ## 验证
 
 - 浅色/深色各截一张顶栏与侧栏顶部截图：红绿灯在安全区中心，不与自绘控件重叠。
